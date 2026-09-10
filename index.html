@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohan Sree — AI/ML Engineer</title>
+<meta name="description" content="AI/ML Engineer in Surrey, UK. Production ML systems, RAG architectures and agentic workflows — from research to deployment.">
+<meta property="og:title" content="Mohan Sree — AI/ML Engineer">
+<meta property="og:description" content="Production ML systems, RAG architectures and agentic workflows.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fragment+Mono&family=Delicious+Handrawn&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="canonical" href="https://mohansree.vercel.app/">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- floating dock -->
+<nav class="dock" aria-label="Section navigation">
+  <a href="#about" data-dock aria-label="About" data-tip="About">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>
+  </a>
+  <a href="#work" data-dock aria-label="Work" data-tip="Work">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 2.7 21.3 6.5 8.6 19.2l-5.1 1.3 1.3-5.1z"/><path d="M15.2 5 19 8.8"/></svg>
+  </a>
+  <a href="#opensource" data-dock aria-label="Open source" data-tip="Open source">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.6" r="2.2"/><circle cx="7" cy="18.4" r="2.2"/><circle cx="17" cy="8.4" r="2.2"/><path d="M7 7.8v8.4"/><path d="M17 10.6c0 3.3-3 4.3-6.2 4.9"/></svg>
+  </a>
+  <a href="#service" data-dock aria-label="Services" data-tip="Services">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3.2"/><path d="M7.6 10.1l2.9 2.5-2.9 2.5"/><path d="M12.9 15.3h3.8"/></svg>
+  </a>
+  <a href="#contact" data-dock aria-label="Contact" data-tip="Contact">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="3"/><path d="M3.8 7.6 12 13.2l8.2-5.6"/></svg>
+  </a>
+  <span class="dock-sep"></span>
+  <button class="dock-theme" id="themeBtn" aria-label="Toggle colour theme" data-tip="Theme">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
+  </button>
+</nav>
+
+<main>
+
+<!-- hero -->
+<header class="hero wrap">
+  <span class="pill reveal"><i class="dot"></i>Available for work</span>
+  <p class="hand reveal">Hello</p>
+  <h1 class="reveal">I am Mohan<br><span class="h1-accent">AI/ML Engineer</span></h1>
+  <p class="lede reveal">AI/ML engineer based in Surrey, UK. I don&rsquo;t stop at the notebook &mdash; I own the whole path, from the first experiment to the RAG pipeline running in production under 200&nbsp;ms.</p>
+  <div class="hero-cta reveal">
+    <a class="btn btn-primary" href="assets/Mohansree_Vijayakumar_AI-CV.pdf" download>Download CV</a>
+    <a class="btn btn-ghost" href="#contact">Let&rsquo;s connect</a>
+  </div>
+  <div class="hero-marks reveal">
+    <span>MSc AI &middot; University of Surrey</span><span class="sep">/</span>
+    <span>Distinction dissertation</span><span class="sep">/</span>
+    <span>12 shipped projects</span>
+  </div>
+
+  <div class="lanyard" id="lanyard" aria-hidden="true">
+    <svg class="strap"><path id="strapPath" /></svg>
+    <div class="idcard" id="idcard">
+      <span class="id-clip"></span>
+      <span class="id-hole"></span>
+      <div class="id-shot"><img src="assets/me.jpg" alt="" width="760" height="977"></div>
+      <div class="id-body">
+        <b>Mohan Sree V.</b>
+        <span class="id-role">AI/ML Engineer</span>
+        <div class="id-meta"><span>SURREY &middot; UK</span><span>NO. 6903009</span></div>
+        <div class="id-bars"></div>
+      </div>
+      <span class="id-shine"></span>
+    </div>
+    <p class="lanyard-hint">drag me</p>
+  </div>
+</header>
+
+<!-- about -->
+<section class="wrap sect" id="about">
+  <p class="eyebrow reveal">// About me</p>
+  <h2 class="reveal">The person behind the pipelines</h2>
+
+  <div class="bento">
+    <article class="card card-photo reveal">
+      <img class="photo" src="assets/me.jpg" alt="Mohan Sree Vijayakumar" width="760" height="977">
+      <div class="card-photo-meta">
+        <strong>Mohan Sree Vijayakumar</strong>
+        <span>AI Engineer &amp; Automation Consultant</span>
+      </div>
+    </article>
+
+    <article class="card card-viz reveal">
+      <div class="viz-head">
+        <span class="card-label">By the numbers</span>
+        <div class="viz-tabs">
+          <button class="vtab is-on" data-viz="exp">Experience</button>
+          <button class="vtab" data-viz="os">Open source</button>
+        </div>
+      </div>
+      <div class="viz-hero"><b id="vizBig">&mdash;</b><span id="vizSub">&nbsp;</span></div>
+      <div class="viz-plot" id="vizPlot"></div>
+      <div class="viz-legend" id="vizLegend" hidden>
+        <span><i class="sw merged"></i>Merged</span>
+        <span><i class="sw open"></i>Open</span>
+        <span><i class="sw closed"></i>Closed</span>
+      </div>
+      <p class="viz-foot"><span id="vizClock">--:--</span> in Surrey &middot; <span id="vizStatus">&mdash;</span></p>
+    </article>
+
+    <article class="card card-now reveal spot">
+      <span class="card-label">Currently</span>
+      <p>Building an in-house <strong>agentic GenAI sales assistant</strong> &mdash; LLM APIs wired into market-research tooling, with progress reported straight to the CEO.</p>
+      <span class="chip">Workforce Training &amp; Development &middot; London</span>
+    </article>
+
+    <article class="card card-stats reveal spot">
+      <div class="stat"><b data-count="12">0</b><span>Projects shipped</span></div>
+      <div class="stat"><b data-count="5">0</b><span>Engineering roles</span></div>
+      <div class="stat"><b data-count="200" data-prefix="&lt;" data-suffix="ms">0</b><span>Inference latency</span></div>
+      <div class="stat"><b data-count="97" data-suffix="%">0</b><span>Best model accuracy</span></div>
+    </article>
+
+    <article class="card card-stack reveal spot">
+      <span class="card-label">Daily drivers</span>
+      <div class="tagrow">
+        <span>Python</span><span>PyTorch</span><span>FastAPI</span><span>Agentic workflows</span>
+        <span>FAISS</span><span>Transformers</span><span>Docker</span><span>AWS</span><span>React</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- work -->
+<section class="wrap sect" id="work">
+  <p class="eyebrow reveal">// Featured works</p>
+  <h2 class="reveal">The ones that taught me the most</h2>
+
+  <div class="stack">
+    <article class="work spot" style="--i:0">
+      <div class="work-head">
+        <span class="work-num">01</span>
+        <span class="work-meta">4 months &middot; 2025</span>
+      </div>
+      <h3>Explainable fraud detection over unstructured text</h3>
+      <p>Guardian AI needed fraud scenarios classified from free-text reports without the model inventing anything. I built a RAG pipeline over FAISS with structured output validation, then served it through FastAPI microservices for high-throughput, low-latency inference.</p>
+      <div class="work-foot">
+        <div class="work-who"><b>Guardian AI</b><span>AI Developer</span></div>
+        <div class="tagrow small"><span>RAG</span><span>FAISS</span><span>Prompt engineering</span><span>FastAPI</span></div>
+        <a class="link" href="https://github.com/mohansree14/explainable-ai-fraud-detection" target="_blank" rel="noopener">View repo &#8599;</a>
+      </div>
+    </article>
+
+    <article class="work spot" style="--i:1">
+      <div class="work-head">
+        <span class="work-num">02</span>
+        <span class="work-meta">6 months &middot; 2026</span>
+      </div>
+      <h3>Alzheimer&rsquo;s biomarkers from 73GB of single-cell data</h3>
+      <p>MSc dissertation, graded Distinction. An end-to-end framework over scRNA-seq: 97.96% Random Forest accuracy, a spatial GNN for cell-to-cell interaction, and SHAP analysis that surfaced APOE and TREM2 as drivers. Fourteen age-matched files, 73GB, processed in under an hour.</p>
+      <div class="work-foot">
+        <div class="work-who"><b>University of Surrey</b><span>Researcher</span></div>
+        <div class="tagrow small"><span>PyTorch</span><span>Graph Neural Nets</span><span>CVAE</span><span>SHAP</span></div>
+        <a class="link" href="https://drive.google.com/file/d/1_CXlWsg7u_lF3shCnDAIj58FNpivj3KJ/view" target="_blank" rel="noopener">Read the paper &#8599;</a>
+      </div>
+    </article>
+
+    <article class="work spot" style="--i:2">
+      <div class="work-head">
+        <span class="work-num">03</span>
+        <span class="work-meta">Hackathon &middot; 2025</span>
+      </div>
+      <h3>An agent that sources candidates 10&times; faster than a human</h3>
+      <p>Recruitment automation built on async multi-platform sourcing &mdash; LinkedIn, GitHub, Stack Overflow &mdash; scored against a six-dimensional match rubric. 94% matching accuracy, 100+ concurrent searches. Runner-up at the Synapse AI hackathon.</p>
+      <div class="work-foot">
+        <div class="work-who"><b>Synapse AI Hackathon</b><span>Solo build</span></div>
+        <div class="tagrow small"><span>AI agents</span><span>Gemini</span><span>OpenAI</span><span>Async Python</span></div>
+        <a class="link" href="https://github.com/mohansree14/linkedin_sourcing_agent" target="_blank" rel="noopener">View repo &#8599;</a>
+      </div>
+    </article>
+
+    <article class="work spot" style="--i:3">
+      <div class="work-head">
+        <span class="work-num">04</span>
+        <span class="work-meta">Final year &middot; 2024</span>
+      </div>
+      <h3>A virtual fitting room built on GANs</h3>
+      <p>Hyper-realistic eyewear simulation for fashion e-commerce, with AR integration across mobile and web. Better product visualisation cut expected return rates by 35%. The work was published.</p>
+      <div class="work-foot">
+        <div class="work-who"><b>Anna University</b><span>Published research</span></div>
+        <div class="tagrow small"><span>GANs</span><span>TensorFlow</span><span>OpenCV</span><span>AR</span></div>
+        <a class="link" href="https://drive.google.com/file/d/1p63RKK_iSCK52RXiZx-83Wc3sEBHbsoq/view" target="_blank" rel="noopener">Read the paper &#8599;</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="more-work reveal">
+    <a class="btn btn-ghost" href="https://github.com/mohansree14" target="_blank" rel="noopener">Eight more on GitHub &#8599;</a>
+  </div>
+</section>
+
+<!-- open source -->
+<section class="wrap sect" id="opensource">
+  <p class="eyebrow reveal">// Open source</p>
+  <h2 class="reveal">Fixing gradients in other people&rsquo;s repositories</h2>
+  <p class="os-lede reveal">Every pull request and issue I have filed to repositories I don&rsquo;t own. The bulk is
+    numerical-correctness work in differentiable computer vision &mdash; defects that pass every test and every
+    eyeball: a forward value that is exactly right while the backward pass returns <code>nan</code>, an
+    <code>eps</code> floor that underflows in half precision, a <code>torch.where</code> that differentiates the
+    branch it discards.</p>
+
+  <div class="os-tally reveal">
+    <div><b data-count="18">0</b><span>Pull requests</span></div>
+    <div><b data-count="9">0</b><span>Repositories</span></div>
+    <div><b data-count="4">0</b><span>Merged</span></div>
+    <div><b data-count="3">0</b><span>Issues filed</span></div>
+  </div>
+
+  <div class="stack-head reveal">
+    <div>
+      <span class="card-label">The ledger</span>
+      <p class="stack-count"><b id="osCount">18</b> entries, newest first</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter contributions by status">
+      <button class="fbtn is-on" data-os="all">All</button>
+      <button class="fbtn" data-os="merged">Merged</button>
+      <button class="fbtn" data-os="open">Open</button>
+      <button class="fbtn" data-os="closed">Closed</button>
+    </div>
+  </div>
+
+  <ol class="os-list" id="osList">
+      <li class="os reveal" data-pr="kornia/kornia#4184" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4184</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">04 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Restored <code>Boxes3D.to_tensor</code> gradients after a four-year false positive</h3>
+          <p>The guard had raised on any input requiring grad since 2021, blocking all differentiable use of <code>Boxes3D</code>. The original report was a <code>gradcheck</code> artefact &mdash; a genuine kink where numerical and analytical gradients both hold and disagree.</p>
+          <div class="os-meta"><span class="os-klass">false-positive gradcheck</span><span>+106 &minus;48 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4184" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4158" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4158</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">03 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Guarded <code>distance_transform</code> against kernel underflow</h3>
+          <p>When the farthest taps of <code>exp(-dist/h)</code> underflow to exactly zero, the convolution drops them and the function returns a wrong &mdash; or silently all-zero &mdash; distance field. Reachable from the documented defaults.</p>
+          <div class="os-meta"><span class="os-klass">silent underflow</span><span>+126 &minus;34 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4158" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4156" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4156</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">02 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Largest-remainder apportionment for <code>MultiResolutionDetector</code> quotas</h3>
+          <p>Feature quotas were split proportionally across pyramid levels then truncated independently, so a small <code>num_features</code> collapsed onto a single scale. Largest-remainder apportionment spends the whole budget.</p>
+          <div class="os-meta"><span class="os-klass">quota truncation</span><span>+48 &minus;11 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4156" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4124" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4124</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">31 Aug 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Documented <code>match_fginn</code>&rsquo;s unused <code>lafs1</code> argument</h3>
+          <p>A required positional parameter the body never reads, kept for API symmetry with <code>match_adalam</code>. Closed the remaining half of a docstring report.</p>
+          <div class="os-meta"><span class="os-klass">API documentation</span><span>+3 &minus;1 &middot; 1 file</span><a class="link" href="https://github.com/kornia/kornia/pull/4124" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4246" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4246</span>
+          <span class="os-chip open">Approved</span>
+          <span class="os-date">05 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Corrected <code>quaternion_to_axis_angle</code>&rsquo;s identity gradient</h3>
+          <p>At the negative unit identity autograd returned <code>+2</code> where central differences give <code>-2</code>. Fixed to the <code>2/w</code> limit with the <code>atan2</code> backward shielded across the whole zero-vector branch. Maintainer-approved on the exact head, CI green.</p>
+          <div class="os-meta"><span class="os-klass">wrong-sign gradient</span><span>+136 &minus;3 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4246" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4228" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4228</span>
+          <span class="os-chip open">In review</span>
+          <span class="os-date">04 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Finite gradients at the rotation singularities of the quaternion conversions</h3>
+          <p>Both differentiate an inverse trig function at its domain boundary and multiply the infinity by an exactly-zero vector part, so every gradient through them was <code>nan</code>. What changed in torch 2.14 is <code>clamp</code>&rsquo;s backward, which only masks the defect.</p>
+          <div class="os-meta"><span class="os-klass">0 &times; inf &rarr; nan</span><span>+126 &minus;4 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4228" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4405" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4405</span>
+          <span class="os-chip open">In review</span>
+          <span class="os-date">10 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Finite gradients at the identity for every Lie group <code>exp</code> and <code>log</code></h3>
+          <p><code>So3</code>, <code>Se3</code> and <code>Se2</code> all returned <code>nan</code> gradients at the identity on every dtype &mdash; the standard initialisation for pose optimisation. One mechanism throughout: <code>torch.where</code> differentiates the branch it discards. Forwards verified byte-identical against <code>main</code>.</p>
+          <div class="os-meta"><span class="os-klass">where-branch poisoning</span><span>+121 &minus;20 &middot; 7 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4405" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="huggingface/peft#3706" data-s="closed">
+        <div class="os-rail">
+          <span class="os-repo">huggingface/peft</span>
+          <span class="os-num">#3706</span>
+          <span class="os-chip closed">Pooled</span>
+          <span class="os-date">09 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3><code>RoAd</code> corrupts the base weight before <code>safe_merge</code> can reject</h3>
+          <p><code>merge(safe_merge=True)</code> commits the merged weight and only then validates the bias &mdash; the exact outcome <code>safe_merge</code> exists to prevent. Filed with a reproduction, then fixed. The maintainer pooled seven concurrent <code>safe_merge</code> PRs into one fix; a queue decision, not a rejection.</p>
+          <div class="os-meta"><span class="os-klass">write-before-validate</span><span>+95 &minus;5 &middot; 4 files</span><a class="link" href="https://github.com/huggingface/peft/pull/3706" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="huggingface/lighteval#1371" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">huggingface/lighteval</span>
+          <span class="os-num">#1371</span>
+          <span class="os-chip open">In review</span>
+          <span class="os-date">30 Aug 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Honour <code>concurrent_requests</code> for the OpenAI and TGI judge backends</h3>
+          <p>The litellm backend read the option; the path shared by <code>openai</code> and <code>tgi</code> hard-coded <code>ThreadPoolExecutor(10)</code> and never looked at <code>backend_options</code> at all.</p>
+          <div class="os-meta"><span>+4 &minus;2 &middot; 1 file</span><a class="link" href="https://github.com/huggingface/lighteval/pull/1371" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="huggingface/lighteval#1352" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">huggingface/lighteval</span>
+          <span class="os-num">#1352</span>
+          <span class="os-chip open">In review</span>
+          <span class="os-date">22 Aug 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Fixed broken code examples in the custom-model docs</h3>
+          <p>Re-verifying a stale report found the reported breaks already fixed, but two new ones in the same file: an unquoted task string that is a <code>SyntaxError</code>, and a CLI example with an unclosed quote.</p>
+          <div class="os-meta"><span>+2 &minus;2 &middot; 1 file</span><a class="link" href="https://github.com/huggingface/lighteval/pull/1352" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="Lightning-AI/torchmetrics#3474" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">torchmetrics</span>
+          <span class="os-num">#3474</span>
+          <span class="os-chip open">In review</span>
+          <span class="os-date">20 Aug 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Documented <code>BinaryAUROC</code>&rsquo;s per-batch logit detection</h3>
+          <p><code>update()</code> decides per batch whether predictions look like logits. With small batches, some are treated as probabilities and others as logits in the same run. Documented rather than changing logic other metrics depend on.</p>
+          <div class="os-meta"><span>+7 &minus;0 &middot; 1 file</span><a class="link" href="https://github.com/Lightning-AI/torchmetrics/pull/3474" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="langchain-ai/langchain#38817" data-s="closed">
+        <div class="os-rail">
+          <span class="os-repo">langchain</span>
+          <span class="os-num">#38817</span>
+          <span class="os-chip closed">Policy-closed</span>
+          <span class="os-date">12 Jul 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Pydantic schema support in HuggingFace <code>with_structured_output</code></h3>
+          <p>The method raised <code>NotImplementedError</code> for Pydantic schemas under its own default method, contradicting its docstring. Auto-closed by the repository bot, which requires external PRs to link a pre-approved issue &mdash; never reviewed on merit.</p>
+          <div class="os-meta"><span>+36 &minus;7 &middot; 2 files</span><a class="link" href="https://github.com/langchain-ai/langchain/pull/38817" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="langchain-ai/agent-inbox#185" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">agent-inbox</span>
+          <span class="os-num">#185</span>
+          <span class="os-chip open">In review</span>
+          <span class="os-date">22 Aug 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Superhuman-style hotkeys for thread navigation</h3>
+          <p><code>e</code> closes the current thread, arrows move between them &mdash; suppressed inside inputs, textareas and contenteditable, and while a modifier is held. Scoped to the two shortcuts the issue specified.</p>
+          <div class="os-meta"><span>+52 &minus;0 &middot; 1 file</span><a class="link" href="https://github.com/langchain-ai/agent-inbox/pull/185" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="griptape-ai/griptape#2290" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">griptape</span>
+          <span class="os-num">#2290</span>
+          <span class="os-chip open">Changes requested</span>
+          <span class="os-date">27 Aug 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Enabled Ruff <code>B009</code> across the codebase</h3>
+          <p>Removed <code>B009</code> from the ignore list and reviewed all 15 resulting <code>getattr(x, &quot;const&quot;)</code> rewrites across drivers, memory and mixins.</p>
+          <div class="os-meta"><span>+21 &minus;16 &middot; 8 files</span><a class="link" href="https://github.com/griptape-ai/griptape/pull/2290" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="dottxt-ai/outlines#2025" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">outlines</span>
+          <span class="os-num">#2025</span>
+          <span class="os-chip open">In review</span>
+          <span class="os-date">27 Aug 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Noted the local-runtime exception bypass in <code>llamacpp</code></h3>
+          <p>Every other local-runtime model file carries a docstring note explaining that it intentionally bypasses provider-error normalisation. <code>llamacpp.py</code> was missed when the hierarchy landed.</p>
+          <div class="os-meta"><span>+5 &minus;1 &middot; 1 file</span><a class="link" href="https://github.com/dottxt-ai/outlines/pull/2025" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="arvids-unavailable/openGym#23" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">openGym</span>
+          <span class="os-num">#23</span>
+          <span class="os-chip open">In review</span>
+          <span class="os-date">24 Aug 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Live pose overlay for form checking</h3>
+          <p>A Form check button opens the front camera and overlays a live pose skeleton using on-device MoveNet via tfjs &mdash; no video frame leaves the browser. Scoped as the MVP the issue asked for.</p>
+          <div class="os-meta"><span>+784 &minus;40 &middot; 8 files</span><a class="link" href="https://github.com/arvids-unavailable/openGym/pull/23" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="arvids-unavailable/openGym#24" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">openGym</span>
+          <span class="os-num">#24</span>
+          <span class="os-chip open">In review</span>
+          <span class="os-date">24 Aug 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Stopped tracking <code>data/</code>, which held a live session secret</h3>
+          <p>The directory was committed with a real session secret, a user database with passkey credentials, and VAPID keys. The server only generates a fresh secret when the file is absent, so every deployment built from the repo shared one attacker-readable signing key.</p>
+          <div class="os-meta"><span class="os-klass">committed secret</span><span>+1 &minus;25 &middot; 4 files</span><a class="link" href="https://github.com/arvids-unavailable/openGym/pull/24" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="arvids-unavailable/openGym#25" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">openGym</span>
+          <span class="os-num">#25</span>
+          <span class="os-chip open">In review</span>
+          <span class="os-date">24 Aug 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Fixed the web service&rsquo;s stale Dockerfile path</h3>
+          <p><code>docker-compose.yml</code> pointed at a path that does not exist, so <code>docker compose up --build</code> failed immediately for anyone building from source.</p>
+          <div class="os-meta"><span>+1 &minus;1 &middot; 1 file</span><a class="link" href="https://github.com/arvids-unavailable/openGym/pull/25" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+  </ol>
+
+  <div class="more-work reveal">
+    <button class="btn btn-ghost" id="osMore">Show all 18</button>
+  </div>
+</section>
+
+<!-- experience -->
+<section class="wrap sect" id="experience">
+  <p class="eyebrow reveal">// Experience</p>
+  <h2 class="reveal">Where I&rsquo;ve worked</h2>
+
+  <div class="card contrib reveal">
+    <div class="contrib-head">
+      <span class="mono">@mohansree14</span>
+      <span class="mono dim" id="contribCount">loading contributions&hellip;</span>
+    </div>
+    <div class="contrib-grid" id="contribGrid" role="img" aria-label="GitHub contribution graph"></div>
+    <div class="contrib-legend"><span class="mono dim">Less</span><i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><span class="mono dim">More</span></div>
+  </div>
+
+  <div class="tl-wrap">
+    <div class="tl-rail" aria-hidden="true"><span class="tl-fill" data-fill id="tlFillWork"></span></div>
+    <ol class="tl">
+    <li class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <article class="tl-card spot">
+        <header class="tl-top">
+          <div class="tl-id">
+            <h3 class="tl-co">Workforce Training &amp; Development</h3>
+            <p class="tl-role">AI Engineer &amp; Automation Consultant</p>
+          </div>
+          <div class="tl-when">
+            <span class="tl-dates">Jun 2026 &mdash; Present</span>
+            <span class="tl-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>London, United Kingdom</span>
+            <span class="tl-tag">Full-time &middot; 4 mos</span>
+          </div>
+        </header>
+        <p class="tl-win">Building the company&rsquo;s in-house agentic GenAI sales assistant while delivering its Level 4 AI apprenticeship, with progress reported straight to the CEO.</p>
+        <ul class="tl-points">
+          <li>Build an in-house <b>agentic GenAI sales assistant</b> that wires LLM APIs into market-research tooling, reporting progress directly to the CEO.</li>
+          <li>Deliver the <b>Level 4 AI &amp; Automation Practitioner</b> apprenticeship as trainer &mdash; ML principles, automation tooling, data handling and responsible AI governance, to cohorts across industries.</li>
+          <li>Contribute training content to the <b>Level 5 AI Leadership</b> programme, translating AI capability and limitation for business owners, CEOs and directors.</li>
+          <li>Mentor the team&rsquo;s intern through implementation and debugging while staying hands-on across the build; own project scope and documentation.</li>
+          <li>Guide learners end to end &mdash; from analysing a business process to deploying the AI workflow that replaces it.</li>
+          <li>Programme delivered by an <b>Ofsted Good</b> and <b>ISO 9001</b> certified training provider.</li>
+        </ul>
+        <div class="techrow">
+          <span class="tech" data-icon="python">Python</span>
+          <span class="tech">LLM APIs</span>
+          <span class="tech">Agentic AI</span>
+          <span class="tech" data-icon="n8n">n8n</span>
+          <span class="tech" data-icon="zapier">Zapier</span>
+          <span class="tech">Make</span>
+          <span class="tech">RAG</span>
+          <span class="tech">AI governance</span>
+        </div>
+      </article>
+    </li>
+    <li class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <article class="tl-card spot">
+        <header class="tl-top">
+          <div class="tl-id">
+            <h3 class="tl-co">Guardian AI</h3>
+            <p class="tl-role">AI Developer</p>
+          </div>
+          <div class="tl-when">
+            <span class="tl-dates">Oct 2025 &mdash; Jan 2026</span>
+            <span class="tl-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Remote</span>
+            <span class="tl-tag">Contract &middot; 4 mos</span>
+          </div>
+        </header>
+        <p class="tl-win">RAG pipelines over FAISS that cut hallucination on enterprise document classification.</p>
+        <ul class="tl-points">
+          <li>Architected <b>agentic workflows and RAG pipelines</b> for unstructured text analysis, tuning FAISS vector retrieval for relevance.</li>
+          <li>Implemented fine-tuned LLM logic for document classification, holding high-fidelity, compliant outputs inside an Agile innovation lifecycle for enterprise clients.</li>
+          <li>Built scalable model-serving on <b>FastAPI microservices</b>, targeting low-latency inference under high throughput.</li>
+          <li>Engineered a Python fraud-detection interface classifying fraud scenarios from free text, using prompt engineering and structured output validation.</li>
+        </ul>
+        <div class="techrow">
+          <span class="tech" data-icon="python">Python</span>
+          <span class="tech">FAISS</span>
+          <span class="tech">RAG</span>
+          <span class="tech" data-icon="fastapi">FastAPI</span>
+          <span class="tech" data-icon="docker">Docker</span>
+          <span class="tech" data-icon="huggingface">Fine-tuning</span>
+          <span class="tech" data-icon="langchain">Agent tooling</span>
+        </div>
+      </article>
+    </li>
+    <li class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <article class="tl-card spot">
+        <header class="tl-top">
+          <div class="tl-id">
+            <h3 class="tl-co">Soft4Hire</h3>
+            <p class="tl-role">Machine Learning Engineer &mdash; Intern</p>
+          </div>
+          <div class="tl-when">
+            <span class="tl-dates">Mar 2024 &mdash; Nov 2024</span>
+            <span class="tl-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Chennai, India</span>
+            <span class="tl-tag">Internship &middot; 9 mos</span>
+          </div>
+        </header>
+        <p class="tl-win">Hybrid recommender that lifted engagement <b>40%</b> and cut the cold-start problem by <b>60%</b>.</p>
+        <ul class="tl-points">
+          <li>Built a hybrid recommendation engine combining collaborative filtering (<b>LightFM</b>) with content-based filtering (TF-IDF + BERT).</li>
+          <li>Deployed real-time inference on <b>AWS Lambda</b> with S3, holding <b>&lt;200 ms</b> latency for personalised recommendations.</li>
+          <li>Implemented an A/B testing framework &mdash; 40% increase in user engagement metrics.</li>
+          <li>Containerised ML services with Docker for consistent development-to-production workflows.</li>
+          <li>Content-based fallback for new users drove <b>25%</b> of all platform content consumption.</li>
+        </ul>
+        <div class="techrow">
+          <span class="tech" data-icon="python">Python</span>
+          <span class="tech">LightFM</span>
+          <span class="tech" data-icon="huggingface">BERT</span>
+          <span class="tech">AWS Lambda</span>
+          <span class="tech">AWS S3</span>
+          <span class="tech" data-icon="docker">Docker</span>
+          <span class="tech" data-icon="scikitlearn">scikit-learn</span>
+        </div>
+      </article>
+    </li>
+    <li class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <article class="tl-card spot">
+        <header class="tl-top">
+          <div class="tl-id">
+            <h3 class="tl-co">DLK Technology</h3>
+            <p class="tl-role">Machine Learning Engineer &mdash; Intern</p>
+          </div>
+          <div class="tl-when">
+            <span class="tl-dates">Jun 2023 &mdash; Aug 2023</span>
+            <span class="tl-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Chennai, India</span>
+            <span class="tl-tag">Internship &middot; 3 mos</span>
+          </div>
+        </header>
+        <p class="tl-win">Forecasting and anomaly detection running live on a B2B analytics platform.</p>
+        <ul class="tl-points">
+          <li>Developed <b>sales forecasting models</b> using time-series analysis for a B2B analytics platform.</li>
+          <li>Implemented anomaly detection algorithms to flag unusual sales patterns.</li>
+          <li>Deployed predictive models on AWS infrastructure for real-time business intelligence.</li>
+          <li>Built data pipelines for processing and analysing large-scale B2B sales data.</li>
+        </ul>
+        <div class="techrow">
+          <span class="tech" data-icon="python">Python</span>
+          <span class="tech" data-icon="pandas">pandas</span>
+          <span class="tech" data-icon="scikitlearn">scikit-learn</span>
+          <span class="tech">Time series</span>
+          <span class="tech">Anomaly detection</span>
+          <span class="tech">AWS</span>
+        </div>
+      </article>
+    </li>
+    <li class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <article class="tl-card spot">
+        <header class="tl-top">
+          <div class="tl-id">
+            <h3 class="tl-co">Acmegrade</h3>
+            <p class="tl-role">AI Research Intern</p>
+          </div>
+          <div class="tl-when">
+            <span class="tl-dates">Mar 2023 &mdash; May 2023</span>
+            <span class="tl-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Bangalore, India</span>
+            <span class="tl-tag">Research &middot; 3 mos</span>
+          </div>
+        </header>
+        <p class="tl-win"><b>100,000+</b> movie reviews processed into a hybrid recommendation engine.</p>
+        <ul class="tl-points">
+          <li>Researched and implemented recommendation algorithms for a movie platform using NLP-based content analysis.</li>
+          <li>Developed content-based filtering systems over textual reviews and movie descriptions.</li>
+          <li>Improved recommendation accuracy through a hybrid collaborative and content-based approach.</li>
+          <li>Processed and analysed 100,000+ reviews with natural language processing techniques.</li>
+        </ul>
+        <div class="techrow">
+          <span class="tech" data-icon="python">Python</span>
+          <span class="tech">NLP</span>
+          <span class="tech" data-icon="scikitlearn">scikit-learn</span>
+          <span class="tech" data-icon="pandas">pandas</span>
+          <span class="tech" data-icon="mongodb">MongoDB</span>
+        </div>
+      </article>
+    </li>
+    </ol>
+  </div>
+
+  <div class="stackblock reveal">
+    <div class="stack-head">
+      <div>
+        <span class="card-label">Toolkit</span>
+        <p class="stack-count"><b id="toolCount">53</b> tools I reach for</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter tools by area">
+        <button class="fbtn is-on" data-filter="all">All</button>
+        <button class="fbtn" data-filter="ai">AI &amp; ML</button>
+        <button class="fbtn" data-filter="backend">Backend &amp; cloud</button>
+        <button class="fbtn" data-filter="data">Data</button>
+        <button class="fbtn" data-filter="frontend">Frontend</button>
+        <button class="fbtn" data-filter="practice">Practice</button>
+      </div>
+    </div>
+    <div class="toolgrid" id="toolGrid">
+      <span class="tool" data-g="ai" data-icon="python">Python</span>
+      <span class="tool" data-g="ai" data-icon="pytorch">PyTorch</span>
+      <span class="tool" data-g="ai" data-icon="tensorflow">TensorFlow</span>
+      <span class="tool" data-g="ai" data-icon="keras">Keras</span>
+      <span class="tool" data-g="ai" data-icon="huggingface">Hugging&nbsp;Face</span>
+      <span class="tool" data-g="ai" data-icon="scikitlearn">scikit-learn</span>
+      <span class="tool" data-g="ai" data-icon="opencv">OpenCV</span>
+      <span class="tool" data-g="ai" data-icon="langchain">LangChain</span>
+      <span class="tool" data-g="ai" data-icon="googlegemini">Gemini</span>
+      <span class="tool" data-g="ai" data-icon="deepseek">DeepSeek</span>
+      <span class="tool" data-g="ai" data-icon="mlflow">MLflow</span>
+      <span class="tool" data-g="ai">OpenAI</span>
+      <span class="tool" data-g="ai">FAISS</span>
+      <span class="tool" data-g="ai">RAG</span>
+      <span class="tool" data-g="ai">Agentic workflows</span>
+      <span class="tool" data-g="ai">SHAP</span>
+      <span class="tool" data-g="ai">YOLO</span>
+      <span class="tool" data-g="backend" data-icon="fastapi">FastAPI</span>
+      <span class="tool" data-g="backend" data-icon="flask">Flask</span>
+      <span class="tool" data-g="backend" data-icon="nodedotjs">Node.js</span>
+      <span class="tool" data-g="backend" data-icon="adonisjs">AdonisJS</span>
+      <span class="tool" data-g="backend" data-icon="docker">Docker</span>
+      <span class="tool" data-g="backend" data-icon="githubactions">CI/CD</span>
+      <span class="tool" data-g="backend">AWS Lambda</span>
+      <span class="tool" data-g="backend">AWS S3</span>
+      <span class="tool" data-g="backend">AWS EC2</span>
+      <span class="tool" data-g="backend">Azure AI</span>
+      <span class="tool" data-g="backend">Microservices</span>
+      <span class="tool" data-g="data" data-icon="postgresql">PostgreSQL</span>
+      <span class="tool" data-g="data" data-icon="mongodb">MongoDB</span>
+      <span class="tool" data-g="data" data-icon="redis">Redis</span>
+      <span class="tool" data-g="data" data-icon="prisma">Prisma</span>
+      <span class="tool" data-g="data" data-icon="pandas">pandas</span>
+      <span class="tool" data-g="data" data-icon="polars">Polars</span>
+      <span class="tool" data-g="data" data-icon="numpy">NumPy</span>
+      <span class="tool" data-g="data">pgvector</span>
+      <span class="tool" data-g="data">BullMQ</span>
+      <span class="tool" data-g="frontend" data-icon="react">React</span>
+      <span class="tool" data-g="frontend" data-icon="typescript">TypeScript</span>
+      <span class="tool" data-g="frontend" data-icon="javascript">JavaScript</span>
+      <span class="tool" data-g="frontend" data-icon="threedotjs">Three.js</span>
+      <span class="tool" data-g="frontend" data-icon="webgl">WebGL</span>
+      <span class="tool" data-g="frontend" data-icon="streamlit">Streamlit</span>
+      <span class="tool" data-g="frontend" data-icon="plotly">Plotly</span>
+      <span class="tool" data-g="frontend">Power BI</span>
+      <span class="tool" data-g="practice" data-icon="git">Git</span>
+      <span class="tool" data-g="practice" data-icon="github">GitHub</span>
+      <span class="tool" data-g="practice" data-icon="jira">Jira</span>
+      <span class="tool" data-g="practice" data-icon="jupyter">Jupyter</span>
+      <span class="tool" data-g="practice" data-icon="googlecolab">Colab</span>
+      <span class="tool" data-g="practice" data-icon="unity">Unity</span>
+      <span class="tool" data-g="practice" data-icon="r">R</span>
+      <span class="tool" data-g="practice">OpenXR</span>
+    </div>
+  </div>
+</section>
+
+<!-- education -->
+<section class="wrap sect" id="education">
+  <p class="eyebrow reveal">// Education</p>
+  <h2 class="reveal">Where I learned it</h2>
+
+  <div class="tl-wrap">
+    <div class="tl-rail" aria-hidden="true"><span class="tl-fill" data-fill id="tlFillEdu"></span></div>
+    <ol class="tl">
+    <li class="tl-item reveal is-edu">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <article class="tl-card spot">
+        <header class="tl-top">
+          <div class="tl-id">
+            <h3 class="tl-co">University of Surrey</h3>
+            <p class="tl-role">MSc Artificial Intelligence</p>
+          </div>
+          <div class="tl-when">
+            <span class="tl-dates">2025 &mdash; Feb 2026</span>
+            <span class="tl-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Guildford, United Kingdom</span>
+            <span class="tl-tag">Education &middot; Completed</span>
+          </div>
+        </header>
+        <p class="tl-win">Dissertation graded <b>Distinction</b>: hybrid deep learning and graph neural networks for Alzheimer&rsquo;s prediction on scRNA-seq data.</p>
+        <ul class="tl-points">
+          <li>Modules: Deep Learning, Natural Language Processing, Computer Vision, Machine Learning.</li>
+          <li>Built a spatial GNN for cell-to-cell interaction and a CVAE over single-cell genomics; SHAP analysis surfaced <b>APOE</b> and <b>TREM2</b> as biomarkers.</li>
+          <li>Processed 14 age-matched files, <b>73GB</b>, in under an hour; 97.96% Random Forest accuracy.</li>
+          <li>Separate <b>Distinction (90%)</b> for AR/VR coursework &mdash; a Meta Quest 2 game built in Unity with OpenXR and real-time mesh slicing.</li>
+        </ul>
+        <div class="techrow">
+          <span class="tech" data-icon="pytorch">PyTorch</span>
+          <span class="tech">Graph Neural Nets</span>
+          <span class="tech">CVAE</span>
+          <span class="tech">SHAP</span>
+          <span class="tech" data-icon="scikitlearn">scikit-learn</span>
+          <span class="tech" data-icon="unity">Unity</span>
+          <span class="tech">OpenXR</span>
+        </div>
+      </article>
+    </li>
+    <li class="tl-item reveal is-edu">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <article class="tl-card spot">
+        <header class="tl-top">
+          <div class="tl-id">
+            <h3 class="tl-co">Anna University</h3>
+            <p class="tl-role">B.Tech Artificial Intelligence &amp; Data Science</p>
+          </div>
+          <div class="tl-when">
+            <span class="tl-dates">2021 &mdash; 2024</span>
+            <span class="tl-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Chennai, India</span>
+            <span class="tl-tag">Education &middot; First Class</span>
+          </div>
+        </header>
+        <p class="tl-win">Final-year project published: an AI-driven virtual fitting room built on GANs.</p>
+        <ul class="tl-points">
+          <li>Modules: Machine Learning, Deep Learning, Numerical Methods, Data Analytics, Statistical Analysis.</li>
+          <li>Built hyper-realistic eyewear simulation with AR integration for fashion e-commerce, cutting expected return rates by <b>35%</b>.</li>
+          <li>Certified in Python for Data Science, Fundamentals of Data Science (Phases 1 &amp; 2) and R for Statistical Computing.</li>
+        </ul>
+        <div class="techrow">
+          <span class="tech" data-icon="python">Python</span>
+          <span class="tech" data-icon="tensorflow">TensorFlow</span>
+          <span class="tech" data-icon="keras">Keras</span>
+          <span class="tech" data-icon="opencv">OpenCV</span>
+          <span class="tech">GANs</span>
+          <span class="tech">AR</span>
+        </div>
+      </article>
+    </li>
+    </ol>
+  </div>
+</section>
+
+<!-- services -->
+<section class="wrap sect" id="service">
+  <p class="eyebrow reveal">// Services I provide</p>
+  <h2 class="reveal">I can help you with these things</h2>
+
+  <ol class="services">
+    <li class="svc reveal"><span class="svc-n">1.</span><span class="svc-t">RAG &amp; agentic systems</span><span class="svc-d">Retrieval that actually retrieves, agents that finish the job, evals so you know when they don&rsquo;t.</span></li>
+    <li class="svc reveal"><span class="svc-n">2.</span><span class="svc-t">Production ML engineering</span><span class="svc-d">Model to endpoint: FastAPI serving, containers, AWS deployment, latency budgets you can hold.</span></li>
+    <li class="svc reveal"><span class="svc-n">3.</span><span class="svc-t">Computer vision &amp; NLP</span><span class="svc-d">Classification, detection, token tagging, video understanding &mdash; benchmarked, not vibes.</span></li>
+    <li class="svc reveal"><span class="svc-n">4.</span><span class="svc-t">Workflow automation</span><span class="svc-d">Make, Zapier and n8n stitched to LLM APIs, so the boring half of the business runs itself.</span></li>
+    <li class="svc reveal"><span class="svc-n">5.</span><span class="svc-t">AI training &amp; consulting</span><span class="svc-d">Level 4 and Level 5 programmes delivered. I can explain this to your engineers or to your board.</span></li>
+  </ol>
+</section>
+
+<!-- marquee -->
+<section class="sect marquee-sect">
+  <p class="eyebrow wrap reveal">// Receipts</p>
+  <h2 class="wrap reveal">Things that are on the record</h2>
+  <div class="marquee" aria-label="Achievements">
+    <div class="marquee-track">
+      <span class="mq">MSc Artificial Intelligence &mdash; University of Surrey</span>
+      <span class="mq accent">Dissertation: Distinction</span>
+      <span class="mq">Distinction (90%) &mdash; AR/VR coursework</span>
+      <span class="mq accent">Runner-up &mdash; Synapse AI Hackathon</span>
+      <span class="mq">Published: GAN-driven virtual fitting room</span>
+      <span class="mq accent">B.Tech AI &amp; Data Science &mdash; First Class</span>
+      <span class="mq">Python for Data Science</span>
+      <span class="mq accent">R Programming for Statistical Computing</span>
+      <span class="mq">Fundamentals of Data Science &mdash; Phase 1 &amp; 2</span>
+    </div>
+  </div>
+  <div class="marquee reverse" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="mq">&lt;200ms inference on AWS Lambda</span>
+      <span class="mq accent">97.96% accuracy &mdash; scRNA-seq classifier</span>
+      <span class="mq">94% candidate-match accuracy</span>
+      <span class="mq accent">F1 0.84 &mdash; BioBERT abbreviation detection</span>
+      <span class="mq">96.08% &mdash; skin lesion classifier</span>
+      <span class="mq accent">40% engagement lift from A/B tested recsys</span>
+    </div>
+  </div>
+</section>
+
+<!-- hire -->
+<section class="wrap sect" id="hire">
+  <p class="eyebrow reveal">// How it works</p>
+  <h2 class="reveal">No agency in the middle &mdash; just me, in on your product</h2>
+
+  <div class="hire">
+    <article class="card hire-card reveal spot">
+      <span class="pill small"><i class="dot"></i>Available</span>
+      <h3>Hire me</h3>
+      <p>I take a small number of projects at a time, so yours gets full attention rather than a slice of it.</p>
+      <div class="hire-id">
+        <img class="avatar sm" src="assets/me.jpg" alt="" width="46" height="46" loading="lazy">
+        <div><b>Mohan Sree Vijayakumar</b><span>Surrey, United Kingdom</span></div>
+      </div>
+      <div class="hire-stats">
+        <div><b>5</b><span>Roles</span></div>
+        <div><b>12</b><span>Projects</span></div>
+        <div><b>3</b><span>Countries</span></div>
+      </div>
+      <a class="btn btn-primary full" href="mailto:mohansreevijayakumare@gmail.com">Start a conversation</a>
+    </article>
+
+    <article class="card plan reveal spot">
+      <span class="card-label">Engagement</span>
+      <h3>Project or retainer</h3>
+      <p class="plan-price">Scoped per project<span>&mdash; tell me the problem first</span></p>
+      <ul class="plan-list">
+        <li>One workstream at a time</li>
+        <li>Weekly shipping, not monthly decks</li>
+        <li>Code and documentation delivered together</li>
+        <li>Direct line to me, no account manager</li>
+        <li>Pause or stop whenever it stops being useful</li>
+      </ul>
+      <a class="btn btn-ghost full" href="#contact">See how to book</a>
+    </article>
+  </div>
+</section>
+
+<!-- contact -->
+<section class="wrap sect" id="contact">
+  <p class="eyebrow reveal">// Let&rsquo;s talk</p>
+  <h2 class="reveal">Pick the shape of the conversation</h2>
+  <p class="os-lede reveal">Choose the one that fits and it carries straight through to the message below &mdash; I reply with times the same day.</p>
+
+  <div class="booking">
+    <button class="book reveal spot" data-cal="intro" data-subject="Intro call — AI/ML build">
+      <span class="book-n">01</span>
+      <b>Intro call</b>
+      <span class="book-d"><svg class="book-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3.2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>20 min &middot; free</span>
+      <p>Tell me what you&rsquo;re building and where it&rsquo;s stuck. I&rsquo;ll tell you if I&rsquo;m the right person.</p>
+    </button>
+    <button class="book reveal spot" data-cal="deep-dive" data-subject="Technical deep dive — architecture review">
+      <span class="book-n">02</span>
+      <b>Technical deep dive</b>
+      <span class="book-d"><svg class="book-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3.2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>60 min</span>
+      <p>Architecture review of an existing pipeline &mdash; retrieval quality, latency, evaluation, cost.</p>
+    </button>
+    <button class="book reveal spot" data-cal="project" data-subject="Project enquiry — end-to-end build">
+      <span class="book-n">03</span>
+      <b>Project enquiry</b>
+      <span class="book-d"><svg class="book-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3.2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>Scoped</span>
+      <p>End-to-end build: research through to a deployed, monitored service with docs.</p>
+    </button>
+  </div>
+
+  <form class="contact-form reveal" id="contactForm">
+    <div class="row">
+      <label>Name<input type="text" name="name" required autocomplete="name" placeholder="Your name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
+    </div>
+    <label>Subject<input type="text" name="subject" id="subjectField" required placeholder="What is this about?"></label>
+    <label>Message<textarea name="message" rows="5" required placeholder="What are you building?"></textarea></label>
+    <button class="btn btn-primary full" type="submit">Send message</button>
+    <p class="form-note">Opens your mail client &mdash; no server, no tracking. Prefer email? <a href="mailto:mohansreevijayakumare@gmail.com">mohansreevijayakumare@gmail.com</a></p>
+    <p class="form-note" id="calHint" hidden>Or pick a slot straight from my calendar using the cards above.</p>
+  </form>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="hand big reveal">Thank you for visiting</p>
+    <h2 class="reveal">Let&rsquo;s build something that actually ships</h2>
+    <div class="foot-links reveal">
+      <a href="mailto:mohansreevijayakumare@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mohansree-vijyakumar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/mohansree14" target="_blank" rel="noopener">GitHub</a>
+      <button type="button" id="callBtn" class="foot-call">Show phone number</button>
+    </div>
+    <div class="foot-bar">
+      <span class="mono">&copy; Mohan Sree Vijayakumar 2026</span>
+      <span class="mono">Surrey <b id="footClock">--:--</b> &middot; you <b id="yourTime">--:--</b> <span id="tzWord" class="dim"></span></span>
+      <a class="mono" href="#top">Back to top &#8593;</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

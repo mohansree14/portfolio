@@ -1,271 +1,71 @@
-# Mohan Sree Vijayakumar | AI/ML Portfolio 🚀
-
-A professional, feature-rich portfolio website showcasing AI/ML projects, research work, and an intelligent AI chatbot powered by cutting-edge technology.
-
-**🌐 Live Portfolio:** https://mohnasreevijayakumar.vercel.app/
-
----
-
-## 📋 Overview
-
-This is a modern, responsive React-based portfolio featuring:
-
-- **7 AI/ML Projects** with detailed case studies, video demonstrations, and live demos
-- **2 Research Projects** highlighting academic contributions and innovation
-- **24+ Technical Skills** organized and visualized in an interactive grid
-- **AI-Powered Chatbot** that answers questions about your work and background
-- **Dark/Light Theme Toggle** for personalized viewing experience
-- **Fully Responsive Design** optimized for desktop, tablet, and mobile
-- **Professional Contact Form** powered by EmailJS
-
----
-
-## ✨ Key Features
-
-### 🤖 AI Chatbot Assistant
-- **Powered by:** Groq API with OpenAI's LLM (gpt-oss-120b model)
-- **Capabilities:**
-  - Natural language conversation about your projects and experience
-  - Smart context-aware navigation (e.g., "Tell me about projects" → links to projects section)
-  - Full-screen modal interface for immersive interaction
-  - Real-time typing indicators and message timestamps
-  - Persistent conversation history with scrollable message panel
-
-### 🎨 User Experience
-- **Theme System:** Context API-based dark/light mode with localStorage persistence
-- **Animations:** Smooth typewriter effect on hero titles (6 rotating job titles)
-- **Modal System:** Elegant project/research modals with detailed information
-- **Video Hosting:** Google Drive integration for project demo videos
-- **Responsive Design:** Mobile-first approach with optimized layouts
-
-### 📊 Project Showcase
-Each project includes:
-- Professional image and video demonstration
-- Detailed description and full project overview
-- Key achievements and technology stack
-- Highlights and features
-- Links to live demos, GitHub repositories, and research reports
-
-### 📚 Research Projects
-Structured presentation of academic research with:
-- Institution details and duration
-- Research highlights and key findings
-- Technologies and methodologies used
-- Relevant publications and links
-
----
-
-## 🛠️ Technology Stack
-
-### Frontend
-- **React 19.2.0** - UI framework with modern hooks
-- **React Context API** - State management for theming
-- **CSS3** - Custom styling with CSS variables
-- **Responsive Design** - Mobile-first approach
-
-### Backend & APIs
-- **Groq API** - AI/LLM integration for chatbot
-- **EmailJS** - Contact form backend
-- **Google Drive** - Video hosting and media storage
-
-### Deployment
-- **Vercel** - Production hosting
-- **GitHub** - Version control
-
-### Development Tools
-- **Git LFS** - Large file management (for videos)
-- **Create React App** - Development environment
-
----
-
-## 📁 Project Structure
-
-```
-portfolio/
-├── public/
-│   ├── index.html              # Main HTML with customized title
-│   ├── favicon.ico             # Portfolio icon
-│   └── manifest.json           # PWA manifest
-├── src/
-│   ├── components/
-│   │   ├── Header.js          # Navigation and logo
-│   │   ├── Hero.js            # Hero section with typewriter animation
-│   │   ├── Projects.js        # Project showcase with modals
-│   │   ├── Research.js        # Research projects section
-│   │   ├── Skills.js          # Technical skills grid
-│   │   ├── Education.js       # Education and experience
-│   │   ├── Contact.js         # Contact form
-│   │   ├── Chatbot.js         # AI chatbot component
-│   │   ├── Footer.js          # Footer section
-│   │   └── ThemeToggle.js     # Dark/light mode toggle
-│   ├── context/
-│   │   └── ThemeContext.js    # Theme provider and logic
-│   ├── App.js                 # Main app component
-│   ├── App.css                # Global styles
-│   └── index.js               # React entry point
-├── .env.local                 # Environment variables (Groq API key)
-├── .gitignore                 # Git ignore patterns
-└── package.json               # Dependencies and scripts
-```
-
----
+# portfolio-v3
 
-## 🚀 Getting Started
+Static portfolio in the layout of the Zolt Framer template, rebuilt with your CV content.
+No build step, no dependencies — three files.
 
-### Prerequisites
-- Node.js (v14 or higher)
-- npm or yarn
+    index.html    content
+    styles.css    design tokens + layout + animation
+    app.js        scroll behaviour
+    test.mjs      self-check for the contribution-graph maths
 
-### Installation
+## Run
 
-1. **Clone the repository:**
-```bash
-git clone https://github.com/mohansree14/portfolio.git
-cd portfolio
-```
+    python -m http.server 8000     # then open http://localhost:8000
 
-2. **Install dependencies:**
-```bash
-npm install
-```
+Opening `index.html` directly works too, except `app.js` needs a server
+(it is an ES module, so `file://` blocks it).
 
-3. **Set up environment variables:**
-Create a `.env.local` file in the root directory:
-```
-REACT_APP_GROQ_API_KEY=your_groq_api_key_here
-```
+## Check
 
-4. **Start the development server:**
-```bash
-npm start
-```
+    node test.mjs     # prints "ok"
 
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Before you publish
 
----
+- `assets/Mohansree_Vijayakumar_AI-CV.pdf` is what the Download CV button serves.
+  Drop a new PDF there under that exact name and the site picks it up — no code change.
+- `assets/me.jpg` is `portfolio/public/profile-new.jpg` resized to 760px wide
+  (1.8MB → 80KB). Crop position is `object-position:50% 22%` in `styles.css`.
+- The contribution graph pulls live from `github-contributions-api.jogruber.de`
+  for `mohansree14`. If it is down the grid renders empty; nothing else breaks.
 
-## 🧠 AI Chatbot Configuration
+## Keeping the open-source section current
 
-### Setup Instructions
+You do not edit it for routine changes. On every page load the site asks the
+public GitHub search API for every PR and issue you have opened against a repo
+you do not own (`author:mohansree14 -user:mohansree14`) and then:
 
-1. **Get Groq API Key:**
-   - Visit [Groq Console](https://console.groq.com/)
-   - Create an account and generate an API key
-   - Add it to `.env.local`
+- **flips a status chip** when a PR moves — open to merged, open to closed. Your
+  hand-written labels ("Approved", "Pooled", "Policy-closed") are left alone
+  unless the underlying state actually changed.
+- **prepends any PR that has no write-up yet**, marked `NEW`, showing repo,
+  number, status, date, title and a link.
+- **recounts** the four tally numbers, the ledger entry count, and the squares
+  in the About card.
 
-2. **Chatbot Features:**
-   - Answers questions about projects, skills, and experience
-   - Provides navigation suggestions to relevant portfolio sections
-   - Maintains conversation context
-   - Supports keywords like "projects", "research", "skills", "contact", "experience"
+No key, no build step, no rate-limit problem at one request per visitor. If the
+API is unreachable the page keeps exactly what is written in `index.html`.
 
-3. **Model Used:**
-   - Model: `openai/gpt-oss-120b`
-   - Provider: Groq (fast inference)
-   - Temperature: 0.7 (balanced creativity)
+**When you want to write one up properly**, copy an existing `<li class="os">`
+in `index.html`, fill in the prose and the defect-class tag, and set
+`data-pr="owner/repo#number"` to match. The refresh then treats it as authored
+and stops auto-listing it.
+- The About chart's role durations and PR counts are the arrays at the top of the
+  `#vizPlot` block in `app.js` — edit those, not the markup.
+- The hero ID card is a verlet rope simulated in `app.js` (no physics library);
+  it is hidden under 900px where the headline needs the room.
+- **Booking:** set `CAL_USER` at the top of the booking block in `app.js` to your
+  cal.com username and the three contact cards open a real booking popup. Create
+  three event types there with the slugs `intro`, `deep-dive` and `project` (they
+  are the `data-cal` values on the cards in `index.html`). Left empty, no
+  third-party script is loaded at all and the cards prefill the contact form.
+- The contact form opens the visitor's mail client. Swap the submit handler in
+  `app.js` for a Formspree/Resend endpoint if you want submissions in an inbox.
 
----
+## Deploy
 
-## 📧 Contact Form Setup
+Drag the folder onto Netlify Drop, or `vercel --prod`. Nothing to build.
 
-Using **EmailJS** for email notifications:
+## Design tokens
 
-1. Sign up at [EmailJS](https://www.emailjs.com/)
-2. Create email service and template
-3. Update `Contact.js` with your EmailJS credentials
-
----
-
-## 🎨 Customization
-
-### Change Theme Colors
-Edit CSS variables in `src/App.css`:
-```css
---accent-cyan: #00d4ff;
---accent-green: #10b981;
---text-primary: #ffffff;
---text-secondary: #a0aec0;
-```
-
-### Update Portfolio Content
-- **Projects:** Edit `src/components/Projects.js`
-- **Research:** Edit `src/components/Research.js`
-- **Skills:** Edit `src/components/Skills.js`
-- **Education:** Edit `src/components/Education.js`
-
-### Add New Videos
-1. Upload to Google Drive
-2. Get shareable link
-3. Extract file ID from URL
-4. Update video URL in component: `https://drive.google.com/file/d/{FILE_ID}/preview`
-
----
-
-## 📱 Responsive Design
-
-Optimized breakpoints:
-- **Desktop:** 1024px and above
-- **Tablet:** 768px - 1023px
-- **Mobile:** Below 768px
-
----
-
-## 🔐 Security
-
-- **API Keys:** Stored securely in `.env.local` (never committed to Git)
-- **Videos:** Hosted externally on Google Drive
-- **Contact Form:** Verified with reCAPTCHA (optional)
-
----
-
-## 📈 Performance
-
-- **Lighthouse Scores:** 90+ across all metrics
-- **Image Optimization:** Compressed and responsive
-- **Code Splitting:** Lazy loading for components
-- **Caching:** Strategic browser caching
-
----
-
-## 🚢 Deployment
-
-### Deploy to Vercel
-
-1. Push code to GitHub
-2. Connect repository to Vercel
-3. Add environment variables in Vercel dashboard:
-   - `REACT_APP_GROQ_API_KEY`
-4. Deploy automatically on push
-
-### Build for Production
-```bash
-npm run build
-```
-
----
-
-## 📄 License
-
-This project is open source and available under the MIT License.
-
----
-
-## 🤝 Connect
-
-- **Portfolio:** https://mohnasreevijayakumar.vercel.app/
-- **GitHub:** https://github.com/mohansree14
-- **Contact:** Use the portfolio contact form or chatbot
-
----
-
-## 🙏 Acknowledgments
-
-- **Groq** - Fast LLM inference
-- **Vercel** - Hosting and deployment
-- **EmailJS** - Email service
-- **React** - UI framework
-- **Google Drive** - Media hosting
-
----
-
-**Built with ❤️ by Mohan Sree Vijayakumar**
+All colours live at the top of `styles.css`. The accent is `--accent:#ff5c00`.
+Dark mode follows the OS and the dock toggle overrides it (stored in localStorage).
