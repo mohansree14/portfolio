@@ -1,0 +1,539 @@
+{
+ "_comment": "Single source for the open-source ledger. Read by scripts/ledger.py (portfolio #osList, run daily by .github/workflows/ledger.yml) and by Desktop/auto/portfolio-ledger/build.py (the Upstream Ledger artifact). Keys are '<owner>/<repo>#<number>'. 'site' overrides wording on the portfolio only. A PR with no entry still appears, with title and link.",
+ "author": "mohansree14",
+ "exclude_repos": [
+  "mohansree14/Bayesian-Deep-Learning-for-Probabilistic-Financial-Forecasting",
+  "mohansree14/Agentic-flow"
+ ],
+ "repo_order": [
+  "kornia/kornia",
+  "huggingface/peft",
+  "huggingface/lighteval",
+  "Lightning-AI/torchmetrics",
+  "langchain-ai/langchain",
+  "langchain-ai/agent-inbox",
+  "griptape-ai/griptape",
+  "dottxt-ai/outlines",
+  "arvids-unavailable/openGym",
+  "pydata/xarray",
+  "abhigyanpatwari/GitNexus",
+  "marimo-team/marimo",
+  "projnanda/nandatown"
+ ],
+ "repo_notes": {
+  "kornia/kornia": "Differentiable computer vision for PyTorch &middot; ~10k stars",
+  "huggingface/peft": "Parameter-efficient fine-tuning &middot; ~20k stars",
+  "huggingface/lighteval": "LLM evaluation suite",
+  "Lightning-AI/torchmetrics": "Metrics for PyTorch and Lightning",
+  "langchain-ai/langchain": "LLM application framework",
+  "langchain-ai/agent-inbox": "Human-in-the-loop inbox for LangGraph agents",
+  "griptape-ai/griptape": "Python framework for LLM agents and pipelines",
+  "dottxt-ai/outlines": "Structured generation for language models",
+  "arvids-unavailable/openGym": "Self-hosted workout tracker",
+  "pydata/xarray": "N-D labelled arrays for Python",
+  "abhigyanpatwari/GitNexus": "Code knowledge graph and MCP server",
+  "marimo-team/marimo": "Reactive Python notebooks",
+  "projnanda/nandatown": "Agent-commerce fault-injection testbed"
+ },
+ "status_override": {
+  "huggingface/peft#3706": {
+   "chip": "Pooled",
+   "tone": "shut"
+  },
+  "langchain-ai/langchain#38817": {
+   "chip": "Policy-closed",
+   "tone": "shut"
+  }
+ },
+ "entries": {
+  "kornia/kornia#4184": {
+   "headline": "Restored <code>Boxes3D.to_tensor</code> gradients after a four-year false positive",
+   "klass": "false-positive gradcheck",
+   "body": [
+    "<code>to_tensor</code> had raised <code>RuntimeError</code> on any input requiring grad since 2021, blocking all differentiable use of <code>Boxes3D</code> and <code>get_boxes_shape</code>. The original bug report was a <code>gradcheck</code> artefact: the min/max corner reduction has a genuine kink on an axis-aligned box, where the numerical and analytical gradients are both correct and disagree. The guard was removed and the real subgradient behaviour pinned instead."
+   ],
+   "site": {
+    "headline": "Restored <code>Boxes3D.to_tensor</code> gradients after a four-year false positive",
+    "body": [
+     "The guard had raised on any input requiring grad since 2021, blocking all differentiable use of <code>Boxes3D</code>. The original report was a <code>gradcheck</code> artefact &mdash; a genuine kink where numerical and analytical gradients both hold and disagree."
+    ]
+   }
+  },
+  "kornia/kornia#4158": {
+   "headline": "Guarded <code>distance_transform</code> against kernel underflow",
+   "klass": "silent underflow",
+   "body": [
+    "The cascade kernel <code>exp(-dist/h)</code> is inverted with <code>-h*log(...)</code>. When the farthest taps underflow the working dtype to exactly zero, the convolution drops them and the function returns a wrong distance field &mdash; or a silent all-zero one &mdash; with no error and no warning. Reachable from the documented default parameters."
+   ],
+   "site": {
+    "headline": "Guarded <code>distance_transform</code> against kernel underflow",
+    "body": [
+     "When the farthest taps of <code>exp(-dist/h)</code> underflow to exactly zero, the convolution drops them and the function returns a wrong &mdash; or silently all-zero &mdash; distance field. Reachable from the documented defaults."
+    ]
+   }
+  },
+  "kornia/kornia#4156": {
+   "headline": "Largest-remainder apportionment for <code>MultiResolutionDetector</code> quotas",
+   "klass": "quota truncation",
+   "body": [
+    "Feature quotas were split proportionally across pyramid levels and then truncated independently, so for a small <code>num_features</code> most of the fractional budget was discarded and the request collapsed onto a single scale. Replaced with largest-remainder apportionment, which spends the whole budget."
+   ],
+   "site": {
+    "headline": "Largest-remainder apportionment for <code>MultiResolutionDetector</code> quotas",
+    "body": [
+     "Feature quotas were split proportionally across pyramid levels then truncated independently, so a small <code>num_features</code> collapsed onto a single scale. Largest-remainder apportionment spends the whole budget."
+    ]
+   }
+  },
+  "kornia/kornia#4124": {
+   "headline": "Documented <code>match_fginn</code>&rsquo;s unused <code>lafs1</code> argument",
+   "klass": "API documentation",
+   "body": [
+    "A required positional parameter the function body never reads, kept for API symmetry with <code>match_adalam</code>. Closed out the remaining half of a docstring report whose other parts had already been fixed."
+   ],
+   "site": {
+    "headline": "Documented <code>match_fginn</code>&rsquo;s unused <code>lafs1</code> argument",
+    "body": [
+     "A required positional parameter the body never reads, kept for API symmetry with <code>match_adalam</code>. Closed the remaining half of a docstring report."
+    ]
+   }
+  },
+  "kornia/kornia#4246": {
+   "headline": "Corrected <code>quaternion_to_axis_angle</code>&rsquo;s identity gradient",
+   "klass": "wrong-sign gradient",
+   "body": [
+    "At the negative unit identity <code>(-1, 0, 0, 0)</code> autograd returned <code>+2</code> where central differences give <code>-2</code>, and scaled identities had the wrong magnitude &mdash; the zero-vector branch hard-coded a factor the surrounding limit does not support. Fixed to the <code>2/w</code> limit, with the <code>atan2</code> backward shielded across the whole zero-vector branch so the guard holds where <code>w&sup2;</code> underflows rather than only where it is exactly zero.",
+    "Approved by a maintainer on the exact head after a two-round review."
+   ],
+   "site": {
+    "headline": "Corrected <code>quaternion_to_axis_angle</code>&rsquo;s identity gradient",
+    "body": [
+     "At the negative unit identity autograd returned <code>+2</code> where central differences give <code>-2</code>. Fixed to the <code>2/w</code> limit with the <code>atan2</code> backward shielded across the whole zero-vector branch. Maintainer-approved on the exact head, CI green."
+    ]
+   }
+  },
+  "kornia/kornia#4228": {
+   "headline": "Finite gradients at the rotation singularities of <code>quaternion_exp_to_log</code> and <code>euler_from_quaternion</code>",
+   "klass": "0 &times; inf &rarr; nan",
+   "body": [
+    "Both differentiate an inverse trig function at its domain boundary &mdash; the identity quaternion and gimbal lock &mdash; and multiplied the resulting infinity by an exactly-zero vector part, so every gradient through them was <code>nan</code>. The review turned on attribution: the boundary derivative of <code>acos</code>/<code>asin</code> is unchanged across torch versions; what changed in 2.14 is <code>clamp</code>&rsquo;s backward at the closed boundary, which masks the defect on newer torch only."
+   ],
+   "site": {
+    "headline": "Finite gradients at the rotation singularities of the quaternion conversions",
+    "body": [
+     "Both differentiate an inverse trig function at its domain boundary and multiply the infinity by an exactly-zero vector part, so every gradient through them was <code>nan</code>. What changed in torch 2.14 is <code>clamp</code>&rsquo;s backward, which only masks the defect."
+    ]
+   }
+  },
+  "kornia/kornia#4405": {
+   "headline": "Finite gradients at the identity for every Lie group <code>exp</code> and <code>log</code>",
+   "klass": "where-branch poisoning",
+   "related": [
+    [
+     "Issue #4404",
+     "https://github.com/kornia/kornia/issues/4404"
+    ]
+   ],
+   "body": [
+    "<code>So3.exp</code>, <code>So3.log</code>, <code>Se3.exp</code>, <code>Se3.log</code> and <code>Se2.exp</code> all returned <code>nan</code> gradients at the identity on every dtype including float64, with correct forward values &mdash; the identity being the standard initialisation for pose optimisation. One mechanism throughout: <code>torch.where</code> differentiates the branch it discards, so a <code>0/0</code> there poisons the whole gradient. <code>So3.log</code> was also broken at a half turn.",
+    "Verified byte-identical forwards against <code>main</code> across 64 random inputs per function plus small-angle and sub-<code>eps</code> batches. Filled in the three empty <code>test_gradcheck</code> stubs that let this go unnoticed."
+   ],
+   "site": {
+    "headline": "Finite gradients at the identity for every Lie group <code>exp</code> and <code>log</code>",
+    "body": [
+     "<code>So3</code>, <code>Se3</code> and <code>Se2</code> all returned <code>nan</code> gradients at the identity on every dtype &mdash; the standard initialisation for pose optimisation. One mechanism throughout: <code>torch.where</code> differentiates the branch it discards. Forwards verified byte-identical against <code>main</code>."
+    ]
+   }
+  },
+  "huggingface/peft#3706": {
+   "headline": "<code>safe_merge</code> must leave the base layer untouched when it raises",
+   "klass": "write-before-validate",
+   "related": [
+    [
+     "Issue #3705",
+     "https://github.com/huggingface/peft/issues/3705"
+    ],
+    [
+     "Pooling thread",
+     "https://github.com/huggingface/peft/issues/3710"
+    ]
+   ],
+   "body": [
+    "<code>RoadLayer.merge(safe_merge=True)</code> commits the merged weight to the base layer and only then validates the bias, so a non-finite bias raises <code>ValueError</code> with the weight already overwritten &mdash; the exact outcome <code>safe_merge</code> exists to prevent. Filed as an issue with a reproduction against <code>main</code>, then fixed.",
+    "The maintainer closed seven concurrent <code>safe_merge</code> PRs, mine included, in favour of one pooled fix covering every affected method &mdash; a queue decision, not a rejection on merit."
+   ],
+   "site": {
+    "headline": "<code>RoAd</code> corrupts the base weight before <code>safe_merge</code> can reject",
+    "body": [
+     "<code>merge(safe_merge=True)</code> commits the merged weight and only then validates the bias &mdash; the exact outcome <code>safe_merge</code> exists to prevent. Filed with a reproduction, then fixed. The maintainer pooled seven concurrent <code>safe_merge</code> PRs into one fix; a queue decision, not a rejection."
+    ]
+   }
+  },
+  "huggingface/lighteval#1371": {
+   "headline": "Honour <code>concurrent_requests</code> for the OpenAI and TGI judge backends",
+   "klass": "config ignored",
+   "body": [
+    "The litellm backend read <code>backend_options.concurrent_requests</code>; the code path shared by the <code>openai</code> and <code>tgi</code> backends hard-coded <code>ThreadPoolExecutor(10)</code> and never looked at <code>backend_options</code> at all. Closes the remaining gap from the original concurrency issue."
+   ],
+   "site": {
+    "headline": "Honour <code>concurrent_requests</code> for the OpenAI and TGI judge backends",
+    "body": [
+     "The litellm backend read the option; the path shared by <code>openai</code> and <code>tgi</code> hard-coded <code>ThreadPoolExecutor(10)</code> and never looked at <code>backend_options</code> at all."
+    ]
+   }
+  },
+  "huggingface/lighteval#1352": {
+   "headline": "Fixed broken code examples in the custom-model docs",
+   "klass": "docs",
+   "body": [
+    "Re-verifying a stale import report found the reported breaks already fixed on <code>main</code> but two new ones in the same file: an unquoted task string that is a <code>SyntaxError</code>, and a CLI example with an unclosed quote."
+   ],
+   "site": {
+    "headline": "Fixed broken code examples in the custom-model docs",
+    "body": [
+     "Re-verifying a stale report found the reported breaks already fixed, but two new ones in the same file: an unquoted task string that is a <code>SyntaxError</code>, and a CLI example with an unclosed quote."
+    ]
+   }
+  },
+  "Lightning-AI/torchmetrics#3474": {
+   "headline": "Documented <code>BinaryAUROC</code>&rsquo;s per-batch logit detection",
+   "klass": "inconsistent per batch",
+   "body": [
+    "<code>update()</code> decides per batch whether <code>preds</code> look like logits and applies <code>sigmoid</code> if so. With small batches, some batches in one run can be treated as probabilities and others as logits, producing inconsistent results. Documented in the class docstring per the reporter&rsquo;s suggested resolution, rather than changing logic other metrics depend on."
+   ],
+   "site": {
+    "headline": "Documented <code>BinaryAUROC</code>&rsquo;s per-batch logit detection",
+    "body": [
+     "<code>update()</code> decides per batch whether predictions look like logits. With small batches, some are treated as probabilities and others as logits in the same run. Documented rather than changing logic other metrics depend on."
+    ]
+   }
+  },
+  "langchain-ai/langchain#38817": {
+   "headline": "Pydantic schema support in HuggingFace <code>with_structured_output</code>",
+   "klass": "contradicts docstring",
+   "body": [
+    "The method raised <code>NotImplementedError</code> for Pydantic schemas under its own default <code>method=\"function_calling\"</code>, contradicting its docstring and breaking the most common call pattern. Parses the tool-call output with <code>PydanticToolsParser</code>, matching <code>langchain_openai</code>.",
+    "Auto-closed by the repository bot, which requires external PRs to link a pre-approved issue &mdash; a process gate, never reviewed on merit."
+   ],
+   "site": {
+    "headline": "Pydantic schema support in HuggingFace <code>with_structured_output</code>",
+    "body": [
+     "The method raised <code>NotImplementedError</code> for Pydantic schemas under its own default method, contradicting its docstring. Auto-closed by the repository bot, which requires external PRs to link a pre-approved issue &mdash; never reviewed on merit."
+    ]
+   }
+  },
+  "langchain-ai/agent-inbox#185": {
+   "headline": "Superhuman-style hotkeys for thread navigation",
+   "klass": "feature",
+   "body": [
+    "<code>e</code> closes the current thread, arrow keys move between threads. Both are suppressed inside inputs, textareas and contenteditable elements, and while a modifier is held, so they never interfere with typing or browser shortcuts. Deliberately scoped to the two shortcuts the issue specified, leaving the two it left open for discussion."
+   ],
+   "site": {
+    "headline": "Superhuman-style hotkeys for thread navigation",
+    "body": [
+     "<code>e</code> closes the current thread, arrows move between them &mdash; suppressed inside inputs, textareas and contenteditable, and while a modifier is held. Scoped to the two shortcuts the issue specified."
+    ]
+   }
+  },
+  "griptape-ai/griptape#2290": {
+   "headline": "Enabled Ruff <code>B009</code> across the codebase",
+   "klass": "lint surface",
+   "body": [
+    "Removed <code>B009</code> from the ignore list and reviewed all 15 resulting <code>getattr(x, \"const\")</code> &rarr; <code>x.const</code> rewrites across drivers, memory, and mixins."
+   ],
+   "site": {
+    "headline": "Enabled Ruff <code>B009</code> across the codebase",
+    "body": [
+     "Removed <code>B009</code> from the ignore list and reviewed all 15 resulting <code>getattr(x, &quot;const&quot;)</code> rewrites across drivers, memory and mixins."
+    ]
+   }
+  },
+  "dottxt-ai/outlines#2025": {
+   "headline": "Noted the local-runtime exception bypass in <code>llamacpp</code>",
+   "klass": "docs",
+   "body": [
+    "Every other local-runtime model file carries a docstring note explaining that it intentionally bypasses provider-error normalisation. <code>llamacpp.py</code> is a local runtime too and was missed when the hierarchy landed."
+   ],
+   "site": {
+    "headline": "Noted the local-runtime exception bypass in <code>llamacpp</code>",
+    "body": [
+     "Every other local-runtime model file carries a docstring note explaining that it intentionally bypasses provider-error normalisation. <code>llamacpp.py</code> was missed when the hierarchy landed."
+    ]
+   }
+  },
+  "arvids-unavailable/openGym#23": {
+   "headline": "Live pose overlay for form checking",
+   "klass": "feature",
+   "body": [
+    "A Form check button on each exercise opens the front camera and overlays a live pose skeleton using on-device MoveNet via tfjs &mdash; no video frame leaves the browser. Scoped as the MVP the issue asked for: prove the pipeline end to end, before rep counting or form-correction logic."
+   ],
+   "site": {
+    "headline": "Live pose overlay for form checking",
+    "body": [
+     "A Form check button opens the front camera and overlays a live pose skeleton using on-device MoveNet via tfjs &mdash; no video frame leaves the browser. Scoped as the MVP the issue asked for."
+    ]
+   }
+  },
+  "arvids-unavailable/openGym#24": {
+   "headline": "Stopped tracking <code>data/</code>, which held a live session secret",
+   "klass": "committed secret",
+   "body": [
+    "The directory was committed with a real generated session secret, a user database with passkey credentials, and VAPID keys. Because the server only generates a fresh secret when the file is absent, every deployment built from the repository shared one attacker-readable signing key."
+   ],
+   "site": {
+    "headline": "Stopped tracking <code>data/</code>, which held a live session secret",
+    "body": [
+     "The directory was committed with a real session secret, a user database with passkey credentials, and VAPID keys. The server only generates a fresh secret when the file is absent, so every deployment built from the repo shared one attacker-readable signing key."
+    ]
+   }
+  },
+  "arvids-unavailable/openGym#25": {
+   "headline": "Fixed the web service&rsquo;s stale Dockerfile path",
+   "klass": "broken build",
+   "related": [
+    [
+     "Issue #26",
+     "https://github.com/arvids-unavailable/openGym/issues/26"
+    ]
+   ],
+   "body": [
+    "<code>docker-compose.yml</code> pointed at <code>web/Dockerfile</code>, which does not exist, so <code>docker compose up --build</code> failed immediately for anyone building from source. Filed alongside #26, ~138 MB of exercise media committed to git across 2,649 files."
+   ],
+   "site": {
+    "headline": "Fixed the web service&rsquo;s stale Dockerfile path",
+    "body": [
+     "<code>docker-compose.yml</code> pointed at a path that does not exist, so <code>docker compose up --build</code> failed immediately for anyone building from source."
+    ]
+   }
+  },
+  "abhigyanpatwari/GitNexus#4380": {
+   "headline": "Rejected invalid numeric flags on <code>group impact</code> and <code>group query</code>",
+   "klass": "silent fallback",
+   "body": [
+    "Both commands parsed their numeric flags with bare <code>parseInt</code>/<code>parseFloat</code> and dropped anything that did not parse, so <code>--max-depth 0</code> ran at depth 3, <code>--timeout-ms 30s</code> ran at 30&nbsp;ms and <code>--limit abc</code> ran with 5. They now exit 1 with an error that names the flag."
+   ]
+  },
+  "abhigyanpatwari/GitNexus#4381": {
+   "headline": "Validated <code>serve --port</code> before the server starts",
+   "klass": "input validation",
+   "body": [
+    "<code>Number(options.port)</code> went straight to <code>createServer</code>: <code>--port 0</code> bound a random port while the banner printed <code>localhost:0</code>, and <code>0x50</code> silently listened on 80. Anything that is not an integer from 1 to 65535 now exits 1 before any setup runs."
+   ]
+  },
+  "abhigyanpatwari/GitNexus#4546": {
+   "headline": "Capped the worker-pool idle timeout at the <code>setTimeout</code> limit",
+   "klass": "timer overflow",
+   "body": [
+    "<code>setTimeout</code> stores its delay as a signed 32-bit integer and fires after 1&nbsp;ms above 2<sup>31</sup>&minus;1. A large <code>--worker-timeout</code>, often picked to switch the timeout off, made every parse job time out instantly; the delay is now capped at the largest value Node honours."
+   ]
+  },
+  "abhigyanpatwari/GitNexus#4547": {
+   "headline": "Accepted only a digit-only <code>--port</code> for <code>mcp --http</code>",
+   "klass": "input validation",
+   "body": [
+    "<code>Number()</code> parses hex, exponent and decimal spellings, so <code>--port 0x1F90</code> listened on 8080 and <code>1e3</code> on 1000. The command now applies the same plain-integer rule as <code>serve --port</code> and rejects the rest with the existing error."
+   ]
+  },
+  "abhigyanpatwari/GitNexus#4548": {
+   "headline": "Linked same-name NestJS handlers in one file to their own class",
+   "klass": "wrong graph edge",
+   "body": [
+    "Two controllers in one file declaring a handler of the same name got no <code>HANDLES_ROUTE</code> edge at all, and each route's response keys merged both handlers'. The handler range is now taken from the method inside its own class, so each route links to the method Nest actually serves."
+   ]
+  },
+  "abhigyanpatwari/GitNexus#4573": {
+   "headline": "Walked the default depth for a negative or fractional <code>maxDepth</code> in <code>impact</code>",
+   "klass": "silent empty result",
+   "body": [
+    "Callgraph impact used <code>params.maxDepth || 3</code>, which keeps <code>-1</code> and <code>0.5</code>, so the BFS loop never ran and the tool reported that nothing depends on the target. It now falls back to depth 3 and caps at 32, matching <code>trace</code> and PDG impact."
+   ]
+  },
+  "kornia/kornia#4406": {
+   "headline": "Documented that <code>clamp</code> is not a portable gradient guard",
+   "klass": "contributor docs",
+   "body": [
+    "The derivative of <code>torch.clamp</code> at its bound is <code>1.0</code> on torch 2.5 and 2.9 and <code>0.0</code> on 2.14, so <code>clamp(min=0).sqrt()</code> leaks an infinite gradient on some versions only. This closes #4229 by writing that finding into <code>AGENTS.md</code>'s precision section."
+   ]
+  },
+  "kornia/kornia#4456": {
+   "headline": "Refused an <code>inverse</code> the drawn auto-augment sub-policy cannot undo",
+   "klass": "silent no-op",
+   "body": [
+    "<code>AutoAugment</code>, <code>RandAugment</code> and <code>TrivialAugment</code> inherited an <code>inverse</code> that undoes geometry only, so on draws with no invertible geometry it returned its input unchanged with no warning. It now raises, as the mix and crop augmentations already do."
+   ]
+  },
+  "kornia/kornia#4495": {
+   "headline": "Made symmetric magnitudes negate instead of zeroing",
+   "klass": "bool-mask arithmetic",
+   "body": [
+    "The sampled magnitude was multiplied by a boolean mask, which promotes to 1 or 0, so the intended <code>-m</code> never happened. <code>Rotate</code>, <code>Shear</code> and <code>Translate</code> had only ever run in the positive direction and were a no-op on about half their draws since they were added."
+   ]
+  },
+  "kornia/kornia#4612": {
+   "headline": "Let <code>RandomRain</code> paint the last row and column",
+   "klass": "off-by-one",
+   "body": [
+    "Drop starts were scaled by one less than the number of admissible positions, so the image's last row and column were never painted. Starts are now scaled by the count that keeps the drop's far end inside the image, using the line's last offset rather than its nominal length."
+   ]
+  },
+  "kornia/kornia#4613": {
+   "headline": "Finite <code>float16</code> gradients in <code>axis_angle_to_rotation_matrix</code> near the identity",
+   "klass": "where-branch poisoning",
+   "body": [
+    "Small angles take the Taylor branch, but <code>torch.where</code> still backpropagated through the discarded Rodrigues branch, whose <code>clamp(min=1e-12)</code> floor is 0 in <code>float16</code>. The fix substitutes a safe argument in the unused branch instead of flooring it."
+   ]
+  },
+  "kornia/kornia#4614": {
+   "headline": "Finite <code>float16</code> gradients in LoFTR <code>FineMatching</code> std on torch &lt; 2.14",
+   "klass": "silent underflow",
+   "body": [
+    "The fine-level std is <code>sqrt(clamp(var, min=1e-10))</code>, and <code>1e-10</code> is 0 in <code>float16</code>, so a heatmap peaked on one cell sent <code>nan</code> back into the features on older torch. Measured across three dtypes and two torch versions; all are finite after the change."
+   ]
+  },
+  "kornia/kornia#4720": {
+   "headline": "Rejected a <code>factor</code> with more dims than the image instead of hanging",
+   "klass": "infinite loop",
+   "body": [
+    "Seven <code>enhance</code> functions padded <code>factor</code> in a <code>while</code> loop that never ends when <code>factor</code> starts with more dimensions than the image, so an unbatched image with a batched factor hung forever. All seven now share one helper that raises <code>ValueError</code>."
+   ]
+  },
+  "kornia/kornia#4915": {
+   "headline": "Normalised each rotation per matrix in <code>decompose_essential_matrix_no_svd</code>",
+   "klass": "batch reduction",
+   "body": [
+    "The normaliser summed over the whole batch instead of per matrix, so a batch of two returned half of each rotation and a batch of three a third. It now reduces over the last dimension only; a batch of one is bit-for-bit unchanged."
+   ]
+  },
+  "kornia/kornia#4982": {
+   "headline": "Named the minimum image size <code>RandomMotionBlur</code> needs",
+   "klass": "error message",
+   "body": [
+    "With <code>reflect</code> or <code>circular</code> borders a too-small image failed inside torch's padding with an unrelated message. It now raises a <code>ValueError</code> naming the class, kernel, border type, axis and input shape, using the drawn kernel size so ranged kernels are covered."
+   ]
+  },
+  "kornia/kornia#4983": {
+   "headline": "Named the missing mask in <code>RandomTransplantation</code>",
+   "klass": "error message",
+   "body": [
+    "Both transplantation augmentations draw their parameters from a mask, and a call without one failed with an <code>IndexError</code> or <code>ValueError</code> from wherever the mask was first indexed. One check now runs before any lookup and raises a <code>KORNIA_CHECK</code> error naming the mask."
+   ]
+  },
+  "kornia/kornia#4984": {
+   "headline": "Accepted a <code>(low, high)</code> range for <code>RandomRGBShift</code> limits",
+   "klass": "API consistency",
+   "body": [
+    "Each channel's bounds were built as <code>(-limit, limit)</code>, so the range form most kornia augmentations accept failed with a raw <code>TypeError</code> from the unary minus. A pair is now validated and used as the sampling range; a number still draws exactly as before."
+   ]
+  },
+  "kornia/kornia#4985": {
+   "headline": "Kept <code>RandomPerspective</code> finite on a size-1 axis",
+   "klass": "singular solve",
+   "body": [
+    "With a height or width of 1, two source corners coincided, the homography solve was singular, and the output was <code>nan</code> even at zero distortion. A size-1 axis now gets a unit source extent, so only the other axis is warped and zero distortion is the identity."
+   ]
+  },
+  "kornia/kornia#6324": {
+   "headline": "Warned wherever <code>validate_bbox</code> and <code>validate_bbox3d</code> return <code>False</code>",
+   "klass": "deprecation path",
+   "body": [
+    "Implements the planned warning release from #4013: both functions emit a <code>FutureWarning</code> on every <code>False</code> path, guarded off under scripting, tracing and compile. kornia's own callers moved to a private helper so they raise no warnings of their own."
+   ]
+  },
+  "marimo-team/marimo#11160": {
+   "headline": "Pinned tiny slider step sizes so #2593 cannot regress",
+   "klass": "regression test",
+   "body": [
+    "<code>(1e-7).toString()</code> is <code>\"1e-7\"</code>, which radix counted as zero decimals, so a <code>1e-7</code> step slider never moved. A dependency bump had fixed it, but the existing tests mocked the slider; this renders the real one at three step sizes and was verified to fail with the fix removed."
+   ]
+  },
+  "projnanda/nandatown#300": {
+   "headline": "Added a fault track for a seller that forgets work it already answered",
+   "klass": "fault injection",
+   "body": [
+    "Every existing crash fault kept the seller's journal. The new <code>quote-amnesia-restart</code> profile wipes it after the reply and before the ack, then checks the buyer still gets exactly one quote, with a negative control showing the invariant fails when response ids are not derived from request ids."
+   ]
+  },
+  "pydata/xarray#11742": {
+   "headline": "Removed the deprecated <code>dt.weekofyear</code> and <code>dt.week</code> accessors",
+   "klass": "deprecation removal",
+   "body": [
+    "Both had raised a <code>FutureWarning</code> since v0.16.2. Removed from the accessor, the component table and the API docs, with coverage left on <code>isocalendar().week</code>; part of the deprecation clean-up in #11721."
+   ]
+  },
+  "pydata/xarray#11743": {
+   "headline": "Raised on <code>chunk(chunks=None)</code>",
+   "klass": "deprecation removal",
+   "body": [
+    "Passing <code>chunks=None</code> to <code>Dataset</code>, <code>DataArray</code> and <code>Variable</code> <code>.chunk</code> had warned since v0.17.0. It now raises a <code>TypeError</code> pointing to <code>chunks={}</code>, in exactly the cases that used to warn."
+   ]
+  },
+  "pydata/xarray#11744": {
+   "headline": "Made <code>groupby</code>/<code>resample</code> arguments keyword-only and started the <code>groupby_bins</code> deprecation",
+   "klass": "deprecation path",
+   "body": [
+    "The positional-argument deprecation from 2024 is finished for <code>groupby</code> and <code>resample</code>. On <code>groupby_bins</code> the decorator had never fired because the signature lacked a <code>*</code>; adding it starts the warning rather than breaking users who were never told."
+   ]
+  },
+  "pydata/xarray#11803": {
+   "headline": "Warned on <code>DataTree.ds</code> and <code>display_expand_groups</code>",
+   "klass": "deprecation path",
+   "body": [
+    "<code>DataTree.ds</code> was a plain alias marked deprecated only in a comment, and <code>display_expand_groups</code> has had no effect since the HTML repr rework. Both now emit a <code>FutureWarning</code>, the option's once rather than again on context exit."
+   ]
+  },
+  "pydata/xarray#11804": {
+   "headline": "Raised on positional arguments to plot methods",
+   "klass": "deprecation removal",
+   "body": [
+    "Positional <code>x</code>, <code>y</code> and friends had warned since v2022.11.0. <code>*args</code> is removed from nine plot signatures and their overloads, so Python raises before any figure is created and type checkers flag the call; the argument-mapping code in three wrappers is deleted."
+   ]
+  },
+  "pydata/xarray#11805": {
+   "headline": "Removed the deprecated <code>reset_encoding</code> method",
+   "klass": "deprecation removal",
+   "body": [
+    "<code>reset_encoding</code> had warned since v2023.10.0 and only forwarded to <code>drop_encoding</code>. Removed from <code>Dataset</code>, <code>DataArray</code> and <code>Variable</code>, with a Breaking Changes entry."
+   ]
+  },
+  "pydata/xarray#11819": {
+   "headline": "Returned a <code>Dataset</code> from <code>DatasetView(...)</code> so <code>type(self)</code> methods work",
+   "klass": "constructor dispatch",
+   "body": [
+    "Inside <code>map_over_datasets</code>, methods that build results with <code>type(self)(...)</code> hit <code>DatasetView.__init__</code> and raised, breaking <code>interpolate_na</code>, <code>ffill</code>, <code>polyfit</code> and dict arithmetic. <code>__new__</code> now returns a plain <code>Dataset</code>, fixing every call site at once."
+   ]
+  },
+  "pydata/xarray#11820": {
+   "headline": "Accepted <code>StringDType</code> arguments in the string accessor",
+   "klass": "dtype cast",
+   "body": [
+    "Mixing <code>&lt;U</code> and <code>StringDType</code> arrays in <code>.str.contains</code>, <code>cat</code>, <code>+</code> or <code>replace</code> raised a <code>TypeError</code>, because numpy cannot cast <code>StringDType</code> to an unsized <code>\"U\"</code>. Array arguments now go through <code>object</code> for that case."
+   ]
+  },
+  "pydata/xarray#11978": {
+   "headline": "Kept <code>StringDType</code>'s <code>na_object</code> in string accessor results",
+   "klass": "dtype loss",
+   "body": [
+    "<code>cat</code>, <code>split</code>, <code>partition</code>, <code>extract</code> and their siblings cast results with <code>astype(kind)</code>, which turns <code>StringDType(na_object=nan)</code> into a default <code>StringDType()</code>. A new property returns the array's own dtype for <code>StringDType</code> and the unsized kind otherwise."
+   ]
+  }
+ },
+ "issues": {
+  "kornia/kornia#4404": {
+   "headline": "All SO(3)/SE(3)/SE(2) <code>exp</code> and <code>log</code> return nan gradients at the identity",
+   "note": "Filed with the mechanism, a per-site audit and a reproduction; fixed in #4405."
+  },
+  "huggingface/peft#3705": {
+   "headline": "<code>RoAd</code>: <code>safe_merge=True</code> modifies the base weight before the bias check can reject",
+   "note": "Filed with a reproduction against main; fixed in #3706."
+  },
+  "arvids-unavailable/openGym#26": {
+   "headline": "<code>media/</code> is committed to git &mdash; ~138 MB across 2,649 files",
+   "note": "Found while fixing the Docker build path."
+  }
+ },
+ "resume_lines": [
+  "<strong>Open source &mdash; kornia (differentiable computer vision, ~10k stars).</strong> {kornia_merged} merged pull requests and {kornia_open} under review, all numerical-correctness fixes: restored gradient support for <code>Boxes3D</code> after a four-year false-positive <code>gradcheck</code> report, and eliminated <code>nan</code> gradients at the identity across the quaternion conversions and the entire SO(3)/SE(3) Lie group module. Filed the tracking issue and the fix for the latter.",
+  "<strong>Upstream contributor across the PyTorch and LLM tooling ecosystem</strong> &mdash; kornia, PEFT, torchmetrics, lighteval, LangChain, Outlines, griptape. {total_prs} pull requests and {total_issues} issues to {total_repos} repositories since July 2026, spanning gradient correctness, half-precision underflow, concurrency configuration, and a committed-credential find.",
+  "<strong>Specialism:</strong> defects that are invisible to the test suite &mdash; a correct forward value with a <code>nan</code> backward pass, an <code>eps</code> floor that underflows in float16, a <code>torch.where</code> that differentiates the branch it discards. Each fix ships with a reproduction, a byte-identical-forward proof against <code>main</code>, and a regression pin."
+ ]
+}

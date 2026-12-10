@@ -254,16 +254,16 @@
     branch it discards.</p>
 
   <div class="os-tally reveal">
-    <div><b data-count="18">0</b><span>Pull requests</span></div>
-    <div><b data-count="9">0</b><span>Repositories</span></div>
-    <div><b data-count="4">0</b><span>Merged</span></div>
+    <div><b data-count="45">0</b><span>Pull requests</span></div>
+    <div><b data-count="12">0</b><span>Repositories</span></div>
+    <div><b data-count="34">0</b><span>Merged</span></div>
     <div><b data-count="3">0</b><span>Issues filed</span></div>
   </div>
 
   <div class="stack-head reveal">
     <div>
       <span class="card-label">The ledger</span>
-      <p class="stack-count"><b id="osCount">18</b> entries, newest first</p>
+      <p class="stack-count"><b id="osCount">45</b> entries, newest first</p>
     </div>
     <div class="filters" role="group" aria-label="Filter contributions by status">
       <button class="fbtn is-on" data-os="all">All</button>
@@ -274,95 +274,407 @@
   </div>
 
   <ol class="os-list" id="osList">
-      <li class="os reveal" data-pr="kornia/kornia#4184" data-s="merged">
+      <li class="os reveal" data-pr="abhigyanpatwari/GitNexus#4573" data-s="open">
         <div class="os-rail">
-          <span class="os-repo">kornia</span>
-          <span class="os-num">#4184</span>
-          <span class="os-chip merged">Merged</span>
-          <span class="os-date">04 Sep 2026</span>
-        </div>
-        <div class="os-body">
-          <h3>Restored <code>Boxes3D.to_tensor</code> gradients after a four-year false positive</h3>
-          <p>The guard had raised on any input requiring grad since 2021, blocking all differentiable use of <code>Boxes3D</code>. The original report was a <code>gradcheck</code> artefact &mdash; a genuine kink where numerical and analytical gradients both hold and disagree.</p>
-          <div class="os-meta"><span class="os-klass">false-positive gradcheck</span><span>+106 &minus;48 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4184" target="_blank" rel="noopener">View PR &#8599;</a></div>
-        </div>
-      </li>
-      <li class="os reveal" data-pr="kornia/kornia#4158" data-s="merged">
-        <div class="os-rail">
-          <span class="os-repo">kornia</span>
-          <span class="os-num">#4158</span>
-          <span class="os-chip merged">Merged</span>
-          <span class="os-date">03 Sep 2026</span>
-        </div>
-        <div class="os-body">
-          <h3>Guarded <code>distance_transform</code> against kernel underflow</h3>
-          <p>When the farthest taps of <code>exp(-dist/h)</code> underflow to exactly zero, the convolution drops them and the function returns a wrong &mdash; or silently all-zero &mdash; distance field. Reachable from the documented defaults.</p>
-          <div class="os-meta"><span class="os-klass">silent underflow</span><span>+126 &minus;34 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4158" target="_blank" rel="noopener">View PR &#8599;</a></div>
-        </div>
-      </li>
-      <li class="os reveal" data-pr="kornia/kornia#4156" data-s="merged">
-        <div class="os-rail">
-          <span class="os-repo">kornia</span>
-          <span class="os-num">#4156</span>
-          <span class="os-chip merged">Merged</span>
-          <span class="os-date">02 Sep 2026</span>
-        </div>
-        <div class="os-body">
-          <h3>Largest-remainder apportionment for <code>MultiResolutionDetector</code> quotas</h3>
-          <p>Feature quotas were split proportionally across pyramid levels then truncated independently, so a small <code>num_features</code> collapsed onto a single scale. Largest-remainder apportionment spends the whole budget.</p>
-          <div class="os-meta"><span class="os-klass">quota truncation</span><span>+48 &minus;11 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4156" target="_blank" rel="noopener">View PR &#8599;</a></div>
-        </div>
-      </li>
-      <li class="os reveal" data-pr="kornia/kornia#4124" data-s="merged">
-        <div class="os-rail">
-          <span class="os-repo">kornia</span>
-          <span class="os-num">#4124</span>
-          <span class="os-chip merged">Merged</span>
-          <span class="os-date">31 Aug 2026</span>
-        </div>
-        <div class="os-body">
-          <h3>Documented <code>match_fginn</code>&rsquo;s unused <code>lafs1</code> argument</h3>
-          <p>A required positional parameter the body never reads, kept for API symmetry with <code>match_adalam</code>. Closed the remaining half of a docstring report.</p>
-          <div class="os-meta"><span class="os-klass">API documentation</span><span>+3 &minus;1 &middot; 1 file</span><a class="link" href="https://github.com/kornia/kornia/pull/4124" target="_blank" rel="noopener">View PR &#8599;</a></div>
-        </div>
-      </li>
-      <li class="os reveal" data-pr="kornia/kornia#4246" data-s="open">
-        <div class="os-rail">
-          <span class="os-repo">kornia</span>
-          <span class="os-num">#4246</span>
-          <span class="os-chip open">Approved</span>
-          <span class="os-date">05 Sep 2026</span>
-        </div>
-        <div class="os-body">
-          <h3>Corrected <code>quaternion_to_axis_angle</code>&rsquo;s identity gradient</h3>
-          <p>At the negative unit identity autograd returned <code>+2</code> where central differences give <code>-2</code>. Fixed to the <code>2/w</code> limit with the <code>atan2</code> backward shielded across the whole zero-vector branch. Maintainer-approved on the exact head, CI green.</p>
-          <div class="os-meta"><span class="os-klass">wrong-sign gradient</span><span>+136 &minus;3 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4246" target="_blank" rel="noopener">View PR &#8599;</a></div>
-        </div>
-      </li>
-      <li class="os reveal" data-pr="kornia/kornia#4228" data-s="open">
-        <div class="os-rail">
-          <span class="os-repo">kornia</span>
-          <span class="os-num">#4228</span>
+          <span class="os-repo">GitNexus</span>
+          <span class="os-num">#4573</span>
           <span class="os-chip open">In review</span>
-          <span class="os-date">04 Sep 2026</span>
+          <span class="os-date">08 Dec 2026</span>
         </div>
         <div class="os-body">
-          <h3>Finite gradients at the rotation singularities of the quaternion conversions</h3>
-          <p>Both differentiate an inverse trig function at its domain boundary and multiply the infinity by an exactly-zero vector part, so every gradient through them was <code>nan</code>. What changed in torch 2.14 is <code>clamp</code>&rsquo;s backward, which only masks the defect.</p>
-          <div class="os-meta"><span class="os-klass">0 &times; inf &rarr; nan</span><span>+126 &minus;4 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4228" target="_blank" rel="noopener">View PR &#8599;</a></div>
+          <h3>Walked the default depth for a negative or fractional <code>maxDepth</code> in <code>impact</code></h3>
+          <p>Callgraph impact used <code>params.maxDepth || 3</code>, which keeps <code>-1</code> and <code>0.5</code>, so the BFS loop never ran and the tool reported that nothing depends on the target. It now falls back to depth 3 and caps at 32, matching <code>trace</code> and PDG impact.</p>
+          <div class="os-meta"><span class="os-klass">silent empty result</span><span>+45 &minus;1 &middot; 2 files</span><a class="link" href="https://github.com/abhigyanpatwari/GitNexus/pull/4573" target="_blank" rel="noopener">View PR &#8599;</a></div>
         </div>
       </li>
-      <li class="os reveal" data-pr="kornia/kornia#4405" data-s="open">
+      <li class="os reveal" data-pr="abhigyanpatwari/GitNexus#4548" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">GitNexus</span>
+          <span class="os-num">#4548</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">07 Dec 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Linked same-name NestJS handlers in one file to their own class</h3>
+          <p>Two controllers in one file declaring a handler of the same name got no <code>HANDLES_ROUTE</code> edge at all, and each route's response keys merged both handlers'. The handler range is now taken from the method inside its own class, so each route links to the method Nest actually serves.</p>
+          <div class="os-meta"><span class="os-klass">wrong graph edge</span><span>+50 &minus;14 &middot; 2 files</span><a class="link" href="https://github.com/abhigyanpatwari/GitNexus/pull/4548" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="abhigyanpatwari/GitNexus#4547" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">GitNexus</span>
+          <span class="os-num">#4547</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">07 Dec 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Accepted only a digit-only <code>--port</code> for <code>mcp --http</code></h3>
+          <p><code>Number()</code> parses hex, exponent and decimal spellings, so <code>--port 0x1F90</code> listened on 8080 and <code>1e3</code> on 1000. The command now applies the same plain-integer rule as <code>serve --port</code> and rejects the rest with the existing error.</p>
+          <div class="os-meta"><span class="os-klass">input validation</span><span>+38 &minus;2 &middot; 2 files</span><a class="link" href="https://github.com/abhigyanpatwari/GitNexus/pull/4547" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="abhigyanpatwari/GitNexus#4546" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">GitNexus</span>
+          <span class="os-num">#4546</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">07 Dec 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Capped the worker-pool idle timeout at the <code>setTimeout</code> limit</h3>
+          <p><code>setTimeout</code> stores its delay as a signed 32-bit integer and fires after 1&nbsp;ms above 2<sup>31</sup>&minus;1. A large <code>--worker-timeout</code>, often picked to switch the timeout off, made every parse job time out instantly; the delay is now capped at the largest value Node honours.</p>
+          <div class="os-meta"><span class="os-klass">timer overflow</span><span>+55 &minus;27 &middot; 4 files</span><a class="link" href="https://github.com/abhigyanpatwari/GitNexus/pull/4546" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="pydata/xarray#11978" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">xarray</span>
+          <span class="os-num">#11978</span>
+          <span class="os-chip open">In review</span>
+          <span class="os-date">03 Dec 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Kept <code>StringDType</code>'s <code>na_object</code> in string accessor results</h3>
+          <p><code>cat</code>, <code>split</code>, <code>partition</code>, <code>extract</code> and their siblings cast results with <code>astype(kind)</code>, which turns <code>StringDType(na_object=nan)</code> into a default <code>StringDType()</code>. A new property returns the array's own dtype for <code>StringDType</code> and the unsized kind otherwise.</p>
+          <div class="os-meta"><span class="os-klass">dtype loss</span><span>+56 &minus;5 &middot; 3 files</span><a class="link" href="https://github.com/pydata/xarray/pull/11978" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="abhigyanpatwari/GitNexus#4381" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">GitNexus</span>
+          <span class="os-num">#4381</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">01 Dec 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Validated <code>serve --port</code> before the server starts</h3>
+          <p><code>Number(options.port)</code> went straight to <code>createServer</code>: <code>--port 0</code> bound a random port while the banner printed <code>localhost:0</code>, and <code>0x50</code> silently listened on 80. Anything that is not an integer from 1 to 65535 now exits 1 before any setup runs.</p>
+          <div class="os-meta"><span class="os-klass">input validation</span><span>+71 &minus;1 &middot; 2 files</span><a class="link" href="https://github.com/abhigyanpatwari/GitNexus/pull/4381" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="abhigyanpatwari/GitNexus#4380" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">GitNexus</span>
+          <span class="os-num">#4380</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">01 Dec 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Rejected invalid numeric flags on <code>group impact</code> and <code>group query</code></h3>
+          <p>Both commands parsed their numeric flags with bare <code>parseInt</code>/<code>parseFloat</code> and dropped anything that did not parse, so <code>--max-depth 0</code> ran at depth 3, <code>--timeout-ms 30s</code> ran at 30&nbsp;ms and <code>--limit abc</code> ran with 5. They now exit 1 with an error that names the flag.</p>
+          <div class="os-meta"><span class="os-klass">silent fallback</span><span>+157 &minus;17 &middot; 2 files</span><a class="link" href="https://github.com/abhigyanpatwari/GitNexus/pull/4380" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="pydata/xarray#11820" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">xarray</span>
+          <span class="os-num">#11820</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">27 Oct 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Accepted <code>StringDType</code> arguments in the string accessor</h3>
+          <p>Mixing <code>&lt;U</code> and <code>StringDType</code> arrays in <code>.str.contains</code>, <code>cat</code>, <code>+</code> or <code>replace</code> raised a <code>TypeError</code>, because numpy cannot cast <code>StringDType</code> to an unsized <code>"U"</code>. Array arguments now go through <code>object</code> for that case.</p>
+          <div class="os-meta"><span class="os-klass">dtype cast</span><span>+46 &minus;1 &middot; 3 files</span><a class="link" href="https://github.com/pydata/xarray/pull/11820" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="pydata/xarray#11819" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">xarray</span>
+          <span class="os-num">#11819</span>
+          <span class="os-chip open">In review</span>
+          <span class="os-date">27 Oct 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Returned a <code>Dataset</code> from <code>DatasetView(...)</code> so <code>type(self)</code> methods work</h3>
+          <p>Inside <code>map_over_datasets</code>, methods that build results with <code>type(self)(...)</code> hit <code>DatasetView.__init__</code> and raised, breaking <code>interpolate_na</code>, <code>ffill</code>, <code>polyfit</code> and dict arithmetic. <code>__new__</code> now returns a plain <code>Dataset</code>, fixing every call site at once.</p>
+          <div class="os-meta"><span class="os-klass">constructor dispatch</span><span>+53 &minus;81 &middot; 3 files</span><a class="link" href="https://github.com/pydata/xarray/pull/11819" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#6324" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#6324</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">25 Oct 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Warned wherever <code>validate_bbox</code> and <code>validate_bbox3d</code> return <code>False</code></h3>
+          <p>Implements the planned warning release from #4013: both functions emit a <code>FutureWarning</code> on every <code>False</code> path, guarded off under scripting, tracing and compile. kornia's own callers moved to a private helper so they raise no warnings of their own.</p>
+          <div class="os-meta"><span class="os-klass">deprecation path</span><span>+132 &minus;53 &middot; 4 files</span><a class="link" href="https://github.com/kornia/kornia/pull/6324" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="pydata/xarray#11805" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">xarray</span>
+          <span class="os-num">#11805</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">24 Oct 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Removed the deprecated <code>reset_encoding</code> method</h3>
+          <p><code>reset_encoding</code> had warned since v2023.10.0 and only forwarded to <code>drop_encoding</code>. Removed from <code>Dataset</code>, <code>DataArray</code> and <code>Variable</code>, with a Breaking Changes entry.</p>
+          <div class="os-meta"><span class="os-klass">deprecation removal</span><span>+4 &minus;32 &middot; 5 files</span><a class="link" href="https://github.com/pydata/xarray/pull/11805" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="pydata/xarray#11804" data-s="open">
+        <div class="os-rail">
+          <span class="os-repo">xarray</span>
+          <span class="os-num">#11804</span>
+          <span class="os-chip open">In review</span>
+          <span class="os-date">24 Oct 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Raised on positional arguments to plot methods</h3>
+          <p>Positional <code>x</code>, <code>y</code> and friends had warned since v2022.11.0. <code>*args</code> is removed from nine plot signatures and their overloads, so Python raises before any figure is created and type checkers flag the call; the argument-mapping code in three wrappers is deleted.</p>
+          <div class="os-meta"><span class="os-klass">deprecation removal</span><span>+98 &minus;157 &middot; 5 files</span><a class="link" href="https://github.com/pydata/xarray/pull/11804" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="pydata/xarray#11803" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">xarray</span>
+          <span class="os-num">#11803</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">24 Oct 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Warned on <code>DataTree.ds</code> and <code>display_expand_groups</code></h3>
+          <p><code>DataTree.ds</code> was a plain alias marked deprecated only in a comment, and <code>display_expand_groups</code> has had no effect since the HTML repr rework. Both now emit a <code>FutureWarning</code>, the option's once rather than again on context exit.</p>
+          <div class="os-meta"><span class="os-klass">deprecation path</span><span>+52 &minus;5 &middot; 5 files</span><a class="link" href="https://github.com/pydata/xarray/pull/11803" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="pydata/xarray#11744" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">xarray</span>
+          <span class="os-num">#11744</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">15 Oct 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Made <code>groupby</code>/<code>resample</code> arguments keyword-only and started the <code>groupby_bins</code> deprecation</h3>
+          <p>The positional-argument deprecation from 2024 is finished for <code>groupby</code> and <code>resample</code>. On <code>groupby_bins</code> the decorator had never fired because the signature lacked a <code>*</code>; adding it starts the warning rather than breaking users who were never told.</p>
+          <div class="os-meta"><span class="os-klass">deprecation path</span><span>+38 &minus;11 &middot; 4 files</span><a class="link" href="https://github.com/pydata/xarray/pull/11744" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="pydata/xarray#11743" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">xarray</span>
+          <span class="os-num">#11743</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">15 Oct 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Raised on <code>chunk(chunks=None)</code></h3>
+          <p>Passing <code>chunks=None</code> to <code>Dataset</code>, <code>DataArray</code> and <code>Variable</code> <code>.chunk</code> had warned since v0.17.0. It now raises a <code>TypeError</code> pointing to <code>chunks={}</code>, in exactly the cases that used to warn.</p>
+          <div class="os-meta"><span class="os-klass">deprecation removal</span><span>+78 &minus;59 &middot; 17 files</span><a class="link" href="https://github.com/pydata/xarray/pull/11743" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="pydata/xarray#11742" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">xarray</span>
+          <span class="os-num">#11742</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">15 Oct 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Removed the deprecated <code>dt.weekofyear</code> and <code>dt.week</code> accessors</h3>
+          <p>Both had raised a <code>FutureWarning</code> since v0.16.2. Removed from the accessor, the component table and the API docs, with coverage left on <code>isocalendar().week</code>; part of the deprecation clean-up in #11721.</p>
+          <div class="os-meta"><span class="os-klass">deprecation removal</span><span>+12 &minus;59 &middot; 6 files</span><a class="link" href="https://github.com/pydata/xarray/pull/11742" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="marimo-team/marimo#11160" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">marimo</span>
+          <span class="os-num">#11160</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">08 Oct 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Pinned tiny slider step sizes so #2593 cannot regress</h3>
+          <p><code>(1e-7).toString()</code> is <code>"1e-7"</code>, which radix counted as zero decimals, so a <code>1e-7</code> step slider never moved. A dependency bump had fixed it, but the existing tests mocked the slider; this renders the real one at three step sizes and was verified to fail with the fix removed.</p>
+          <div class="os-meta"><span class="os-klass">regression test</span><span>+30 &minus;0 &middot; 1 file</span><a class="link" href="https://github.com/marimo-team/marimo/pull/11160" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="projnanda/nandatown#300" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">nandatown</span>
+          <span class="os-num">#300</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">01 Oct 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Added a fault track for a seller that forgets work it already answered</h3>
+          <p>Every existing crash fault kept the seller's journal. The new <code>quote-amnesia-restart</code> profile wipes it after the reply and before the ack, then checks the buyer still gets exactly one quote, with a negative control showing the invariant fails when response ids are not derived from request ids.</p>
+          <div class="os-meta"><span class="os-klass">fault injection</span><span>+254 &minus;11 &middot; 9 files</span><a class="link" href="https://github.com/projnanda/nandatown/pull/300" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4985" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4985</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">26 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Kept <code>RandomPerspective</code> finite on a size-1 axis</h3>
+          <p>With a height or width of 1, two source corners coincided, the homography solve was singular, and the output was <code>nan</code> even at zero distortion. A size-1 axis now gets a unit source extent, so only the other axis is warped and zero distortion is the identity.</p>
+          <div class="os-meta"><span class="os-klass">singular solve</span><span>+50 &minus;9 &middot; 4 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4985" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4984" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4984</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">26 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Accepted a <code>(low, high)</code> range for <code>RandomRGBShift</code> limits</h3>
+          <p>Each channel's bounds were built as <code>(-limit, limit)</code>, so the range form most kornia augmentations accept failed with a raw <code>TypeError</code> from the unary minus. A pair is now validated and used as the sampling range; a number still draws exactly as before.</p>
+          <div class="os-meta"><span class="os-klass">API consistency</span><span>+38 &minus;25 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4984" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4983" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4983</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">26 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Named the missing mask in <code>RandomTransplantation</code></h3>
+          <p>Both transplantation augmentations draw their parameters from a mask, and a call without one failed with an <code>IndexError</code> or <code>ValueError</code> from wherever the mask was first indexed. One check now runs before any lookup and raises a <code>KORNIA_CHECK</code> error naming the mask.</p>
+          <div class="os-meta"><span class="os-klass">error message</span><span>+36 &minus;14 &middot; 4 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4983" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4982" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4982</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">26 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Named the minimum image size <code>RandomMotionBlur</code> needs</h3>
+          <p>With <code>reflect</code> or <code>circular</code> borders a too-small image failed inside torch's padding with an unrelated message. It now raises a <code>ValueError</code> naming the class, kernel, border type, axis and input shape, using the drawn kernel size so ranged kernels are covered.</p>
+          <div class="os-meta"><span class="os-klass">error message</span><span>+17 &minus;13 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4982" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4915" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4915</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">25 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Normalised each rotation per matrix in <code>decompose_essential_matrix_no_svd</code></h3>
+          <p>The normaliser summed over the whole batch instead of per matrix, so a batch of two returned half of each rotation and a batch of three a third. It now reduces over the last dimension only; a batch of one is bit-for-bit unchanged.</p>
+          <div class="os-meta"><span class="os-klass">batch reduction</span><span>+17 &minus;11 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4915" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4720" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4720</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">21 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Rejected a <code>factor</code> with more dims than the image instead of hanging</h3>
+          <p>Seven <code>enhance</code> functions padded <code>factor</code> in a <code>while</code> loop that never ends when <code>factor</code> starts with more dimensions than the image, so an unbatched image with a batched factor hung forever. All seven now share one helper that raises <code>ValueError</code>.</p>
+          <div class="os-meta"><span class="os-klass">infinite loop</span><span>+77 &minus;23 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4720" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4614" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4614</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">16 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Finite <code>float16</code> gradients in LoFTR <code>FineMatching</code> std on torch &lt; 2.14</h3>
+          <p>The fine-level std is <code>sqrt(clamp(var, min=1e-10))</code>, and <code>1e-10</code> is 0 in <code>float16</code>, so a heatmap peaked on one cell sent <code>nan</code> back into the features on older torch. Measured across three dtypes and two torch versions; all are finite after the change.</p>
+          <div class="os-meta"><span class="os-klass">silent underflow</span><span>+58 &minus;1 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4614" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4613" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4613</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">16 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Finite <code>float16</code> gradients in <code>axis_angle_to_rotation_matrix</code> near the identity</h3>
+          <p>Small angles take the Taylor branch, but <code>torch.where</code> still backpropagated through the discarded Rodrigues branch, whose <code>clamp(min=1e-12)</code> floor is 0 in <code>float16</code>. The fix substitutes a safe argument in the unused branch instead of flooring it.</p>
+          <div class="os-meta"><span class="os-klass">where-branch poisoning</span><span>+33 &minus;5 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4613" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4612" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4612</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">16 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Let <code>RandomRain</code> paint the last row and column</h3>
+          <p>Drop starts were scaled by one less than the number of admissible positions, so the image's last row and column were never painted. Starts are now scaled by the count that keeps the drop's far end inside the image, using the line's last offset rather than its nominal length.</p>
+          <div class="os-meta"><span class="os-klass">off-by-one</span><span>+111 &minus;28 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4612" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4495" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4495</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">13 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Made symmetric magnitudes negate instead of zeroing</h3>
+          <p>The sampled magnitude was multiplied by a boolean mask, which promotes to 1 or 0, so the intended <code>-m</code> never happened. <code>Rotate</code>, <code>Shear</code> and <code>Translate</code> had only ever run in the positive direction and were a no-op on about half their draws since they were added.</p>
+          <div class="os-meta"><span class="os-klass">bool-mask arithmetic</span><span>+36 &minus;2 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4495" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4456" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4456</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">11 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Refused an <code>inverse</code> the drawn auto-augment sub-policy cannot undo</h3>
+          <p><code>AutoAugment</code>, <code>RandAugment</code> and <code>TrivialAugment</code> inherited an <code>inverse</code> that undoes geometry only, so on draws with no invertible geometry it returned its input unchanged with no warning. It now raises, as the mix and crop augmentations already do.</p>
+          <div class="os-meta"><span class="os-klass">silent no-op</span><span>+151 &minus;1 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4456" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4406" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4406</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">10 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Documented that <code>clamp</code> is not a portable gradient guard</h3>
+          <p>The derivative of <code>torch.clamp</code> at its bound is <code>1.0</code> on torch 2.5 and 2.9 and <code>0.0</code> on 2.14, so <code>clamp(min=0).sqrt()</code> leaks an infinite gradient on some versions only. This closes #4229 by writing that finding into <code>AGENTS.md</code>'s precision section.</p>
+          <div class="os-meta"><span class="os-klass">contributor docs</span><span>+12 &minus;2 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4406" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4405" data-s="merged">
         <div class="os-rail">
           <span class="os-repo">kornia</span>
           <span class="os-num">#4405</span>
-          <span class="os-chip open">In review</span>
+          <span class="os-chip merged">Merged</span>
           <span class="os-date">10 Sep 2026</span>
         </div>
         <div class="os-body">
           <h3>Finite gradients at the identity for every Lie group <code>exp</code> and <code>log</code></h3>
           <p><code>So3</code>, <code>Se3</code> and <code>Se2</code> all returned <code>nan</code> gradients at the identity on every dtype &mdash; the standard initialisation for pose optimisation. One mechanism throughout: <code>torch.where</code> differentiates the branch it discards. Forwards verified byte-identical against <code>main</code>.</p>
-          <div class="os-meta"><span class="os-klass">where-branch poisoning</span><span>+121 &minus;20 &middot; 7 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4405" target="_blank" rel="noopener">View PR &#8599;</a></div>
+          <div class="os-meta"><span class="os-klass">where-branch poisoning</span><span>+128 &minus;20 &middot; 7 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4405" target="_blank" rel="noopener">View PR &#8599;</a></div>
         </div>
       </li>
       <li class="os reveal" data-pr="huggingface/peft#3706" data-s="closed">
@@ -378,56 +690,121 @@
           <div class="os-meta"><span class="os-klass">write-before-validate</span><span>+95 &minus;5 &middot; 4 files</span><a class="link" href="https://github.com/huggingface/peft/pull/3706" target="_blank" rel="noopener">View PR &#8599;</a></div>
         </div>
       </li>
-      <li class="os reveal" data-pr="huggingface/lighteval#1371" data-s="open">
+      <li class="os reveal" data-pr="kornia/kornia#4246" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4246</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">05 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Corrected <code>quaternion_to_axis_angle</code>&rsquo;s identity gradient</h3>
+          <p>At the negative unit identity autograd returned <code>+2</code> where central differences give <code>-2</code>. Fixed to the <code>2/w</code> limit with the <code>atan2</code> backward shielded across the whole zero-vector branch. Maintainer-approved on the exact head, CI green.</p>
+          <div class="os-meta"><span class="os-klass">wrong-sign gradient</span><span>+136 &minus;3 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4246" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4228" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4228</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">04 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Finite gradients at the rotation singularities of the quaternion conversions</h3>
+          <p>Both differentiate an inverse trig function at its domain boundary and multiply the infinity by an exactly-zero vector part, so every gradient through them was <code>nan</code>. What changed in torch 2.14 is <code>clamp</code>&rsquo;s backward, which only masks the defect.</p>
+          <div class="os-meta"><span class="os-klass">0 &times; inf &rarr; nan</span><span>+126 &minus;5 &middot; 4 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4228" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4184" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4184</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">02 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Restored <code>Boxes3D.to_tensor</code> gradients after a four-year false positive</h3>
+          <p>The guard had raised on any input requiring grad since 2021, blocking all differentiable use of <code>Boxes3D</code>. The original report was a <code>gradcheck</code> artefact &mdash; a genuine kink where numerical and analytical gradients both hold and disagree.</p>
+          <div class="os-meta"><span class="os-klass">false-positive gradcheck</span><span>+106 &minus;48 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4184" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4158" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4158</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">01 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Guarded <code>distance_transform</code> against kernel underflow</h3>
+          <p>When the farthest taps of <code>exp(-dist/h)</code> underflow to exactly zero, the convolution drops them and the function returns a wrong &mdash; or silently all-zero &mdash; distance field. Reachable from the documented defaults.</p>
+          <div class="os-meta"><span class="os-klass">silent underflow</span><span>+126 &minus;34 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4158" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="kornia/kornia#4156" data-s="merged">
+        <div class="os-rail">
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4156</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">01 Sep 2026</span>
+        </div>
+        <div class="os-body">
+          <h3>Largest-remainder apportionment for <code>MultiResolutionDetector</code> quotas</h3>
+          <p>Feature quotas were split proportionally across pyramid levels then truncated independently, so a small <code>num_features</code> collapsed onto a single scale. Largest-remainder apportionment spends the whole budget.</p>
+          <div class="os-meta"><span class="os-klass">quota truncation</span><span>+48 &minus;11 &middot; 3 files</span><a class="link" href="https://github.com/kornia/kornia/pull/4156" target="_blank" rel="noopener">View PR &#8599;</a></div>
+        </div>
+      </li>
+      <li class="os reveal" data-pr="huggingface/lighteval#1371" data-s="closed">
         <div class="os-rail">
           <span class="os-repo">huggingface/lighteval</span>
           <span class="os-num">#1371</span>
-          <span class="os-chip open">In review</span>
+          <span class="os-chip closed">Closed</span>
           <span class="os-date">30 Aug 2026</span>
         </div>
         <div class="os-body">
           <h3>Honour <code>concurrent_requests</code> for the OpenAI and TGI judge backends</h3>
           <p>The litellm backend read the option; the path shared by <code>openai</code> and <code>tgi</code> hard-coded <code>ThreadPoolExecutor(10)</code> and never looked at <code>backend_options</code> at all.</p>
-          <div class="os-meta"><span>+4 &minus;2 &middot; 1 file</span><a class="link" href="https://github.com/huggingface/lighteval/pull/1371" target="_blank" rel="noopener">View PR &#8599;</a></div>
+          <div class="os-meta"><span class="os-klass">config ignored</span><span>+4 &minus;2 &middot; 1 file</span><a class="link" href="https://github.com/huggingface/lighteval/pull/1371" target="_blank" rel="noopener">View PR &#8599;</a></div>
         </div>
       </li>
-      <li class="os reveal" data-pr="huggingface/lighteval#1352" data-s="open">
+      <li class="os reveal" data-pr="kornia/kornia#4124" data-s="merged">
         <div class="os-rail">
-          <span class="os-repo">huggingface/lighteval</span>
-          <span class="os-num">#1352</span>
-          <span class="os-chip open">In review</span>
-          <span class="os-date">22 Aug 2026</span>
+          <span class="os-repo">kornia</span>
+          <span class="os-num">#4124</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">30 Aug 2026</span>
         </div>
         <div class="os-body">
-          <h3>Fixed broken code examples in the custom-model docs</h3>
-          <p>Re-verifying a stale report found the reported breaks already fixed, but two new ones in the same file: an unquoted task string that is a <code>SyntaxError</code>, and a CLI example with an unclosed quote.</p>
-          <div class="os-meta"><span>+2 &minus;2 &middot; 1 file</span><a class="link" href="https://github.com/huggingface/lighteval/pull/1352" target="_blank" rel="noopener">View PR &#8599;</a></div>
+          <h3>Documented <code>match_fginn</code>&rsquo;s unused <code>lafs1</code> argument</h3>
+          <p>A required positional parameter the body never reads, kept for API symmetry with <code>match_adalam</code>. Closed the remaining half of a docstring report.</p>
+          <div class="os-meta"><span class="os-klass">API documentation</span><span>+3 &minus;1 &middot; 1 file</span><a class="link" href="https://github.com/kornia/kornia/pull/4124" target="_blank" rel="noopener">View PR &#8599;</a></div>
         </div>
       </li>
-      <li class="os reveal" data-pr="Lightning-AI/torchmetrics#3474" data-s="open">
+      <li class="os reveal" data-pr="dottxt-ai/outlines#2025" data-s="closed">
         <div class="os-rail">
-          <span class="os-repo">torchmetrics</span>
-          <span class="os-num">#3474</span>
-          <span class="os-chip open">In review</span>
-          <span class="os-date">20 Aug 2026</span>
+          <span class="os-repo">outlines</span>
+          <span class="os-num">#2025</span>
+          <span class="os-chip closed">Closed</span>
+          <span class="os-date">27 Aug 2026</span>
         </div>
         <div class="os-body">
-          <h3>Documented <code>BinaryAUROC</code>&rsquo;s per-batch logit detection</h3>
-          <p><code>update()</code> decides per batch whether predictions look like logits. With small batches, some are treated as probabilities and others as logits in the same run. Documented rather than changing logic other metrics depend on.</p>
-          <div class="os-meta"><span>+7 &minus;0 &middot; 1 file</span><a class="link" href="https://github.com/Lightning-AI/torchmetrics/pull/3474" target="_blank" rel="noopener">View PR &#8599;</a></div>
+          <h3>Noted the local-runtime exception bypass in <code>llamacpp</code></h3>
+          <p>Every other local-runtime model file carries a docstring note explaining that it intentionally bypasses provider-error normalisation. <code>llamacpp.py</code> was missed when the hierarchy landed.</p>
+          <div class="os-meta"><span class="os-klass">docs</span><span>+5 &minus;1 &middot; 1 file</span><a class="link" href="https://github.com/dottxt-ai/outlines/pull/2025" target="_blank" rel="noopener">View PR &#8599;</a></div>
         </div>
       </li>
-      <li class="os reveal" data-pr="langchain-ai/langchain#38817" data-s="closed">
+      <li class="os reveal" data-pr="griptape-ai/griptape#2290" data-s="merged">
         <div class="os-rail">
-          <span class="os-repo">langchain</span>
-          <span class="os-num">#38817</span>
-          <span class="os-chip closed">Policy-closed</span>
-          <span class="os-date">12 Jul 2026</span>
+          <span class="os-repo">griptape</span>
+          <span class="os-num">#2290</span>
+          <span class="os-chip merged">Merged</span>
+          <span class="os-date">27 Aug 2026</span>
         </div>
         <div class="os-body">
-          <h3>Pydantic schema support in HuggingFace <code>with_structured_output</code></h3>
-          <p>The method raised <code>NotImplementedError</code> for Pydantic schemas under its own default method, contradicting its docstring. Auto-closed by the repository bot, which requires external PRs to link a pre-approved issue &mdash; never reviewed on merit.</p>
-          <div class="os-meta"><span>+36 &minus;7 &middot; 2 files</span><a class="link" href="https://github.com/langchain-ai/langchain/pull/38817" target="_blank" rel="noopener">View PR &#8599;</a></div>
+          <h3>Enabled Ruff <code>B009</code> across the codebase</h3>
+          <p>Removed <code>B009</code> from the ignore list and reviewed all 15 resulting <code>getattr(x, &quot;const&quot;)</code> rewrites across drivers, memory and mixins.</p>
+          <div class="os-meta"><span class="os-klass">lint surface</span><span>+14 &minus;15 &middot; 8 files</span><a class="link" href="https://github.com/griptape-ai/griptape/pull/2290" target="_blank" rel="noopener">View PR &#8599;</a></div>
         </div>
       </li>
       <li class="os reveal" data-pr="langchain-ai/agent-inbox#185" data-s="open">
@@ -440,72 +817,46 @@
         <div class="os-body">
           <h3>Superhuman-style hotkeys for thread navigation</h3>
           <p><code>e</code> closes the current thread, arrows move between them &mdash; suppressed inside inputs, textareas and contenteditable, and while a modifier is held. Scoped to the two shortcuts the issue specified.</p>
-          <div class="os-meta"><span>+52 &minus;0 &middot; 1 file</span><a class="link" href="https://github.com/langchain-ai/agent-inbox/pull/185" target="_blank" rel="noopener">View PR &#8599;</a></div>
+          <div class="os-meta"><span class="os-klass">feature</span><span>+52 &minus;0 &middot; 1 file</span><a class="link" href="https://github.com/langchain-ai/agent-inbox/pull/185" target="_blank" rel="noopener">View PR &#8599;</a></div>
         </div>
       </li>
-      <li class="os reveal" data-pr="griptape-ai/griptape#2290" data-s="open">
+      <li class="os reveal" data-pr="huggingface/lighteval#1352" data-s="closed">
         <div class="os-rail">
-          <span class="os-repo">griptape</span>
-          <span class="os-num">#2290</span>
-          <span class="os-chip open">Changes requested</span>
-          <span class="os-date">27 Aug 2026</span>
+          <span class="os-repo">huggingface/lighteval</span>
+          <span class="os-num">#1352</span>
+          <span class="os-chip closed">Closed</span>
+          <span class="os-date">22 Aug 2026</span>
         </div>
         <div class="os-body">
-          <h3>Enabled Ruff <code>B009</code> across the codebase</h3>
-          <p>Removed <code>B009</code> from the ignore list and reviewed all 15 resulting <code>getattr(x, &quot;const&quot;)</code> rewrites across drivers, memory and mixins.</p>
-          <div class="os-meta"><span>+21 &minus;16 &middot; 8 files</span><a class="link" href="https://github.com/griptape-ai/griptape/pull/2290" target="_blank" rel="noopener">View PR &#8599;</a></div>
+          <h3>Fixed broken code examples in the custom-model docs</h3>
+          <p>Re-verifying a stale report found the reported breaks already fixed, but two new ones in the same file: an unquoted task string that is a <code>SyntaxError</code>, and a CLI example with an unclosed quote.</p>
+          <div class="os-meta"><span class="os-klass">docs</span><span>+2 &minus;2 &middot; 1 file</span><a class="link" href="https://github.com/huggingface/lighteval/pull/1352" target="_blank" rel="noopener">View PR &#8599;</a></div>
         </div>
       </li>
-      <li class="os reveal" data-pr="dottxt-ai/outlines#2025" data-s="open">
+      <li class="os reveal" data-pr="Lightning-AI/torchmetrics#3474" data-s="closed">
         <div class="os-rail">
-          <span class="os-repo">outlines</span>
-          <span class="os-num">#2025</span>
-          <span class="os-chip open">In review</span>
-          <span class="os-date">27 Aug 2026</span>
+          <span class="os-repo">torchmetrics</span>
+          <span class="os-num">#3474</span>
+          <span class="os-chip closed">Closed</span>
+          <span class="os-date">20 Aug 2026</span>
         </div>
         <div class="os-body">
-          <h3>Noted the local-runtime exception bypass in <code>llamacpp</code></h3>
-          <p>Every other local-runtime model file carries a docstring note explaining that it intentionally bypasses provider-error normalisation. <code>llamacpp.py</code> was missed when the hierarchy landed.</p>
-          <div class="os-meta"><span>+5 &minus;1 &middot; 1 file</span><a class="link" href="https://github.com/dottxt-ai/outlines/pull/2025" target="_blank" rel="noopener">View PR &#8599;</a></div>
+          <h3>Documented <code>BinaryAUROC</code>&rsquo;s per-batch logit detection</h3>
+          <p><code>update()</code> decides per batch whether predictions look like logits. With small batches, some are treated as probabilities and others as logits in the same run. Documented rather than changing logic other metrics depend on.</p>
+          <div class="os-meta"><span class="os-klass">inconsistent per batch</span><span>+7 &minus;0 &middot; 1 file</span><a class="link" href="https://github.com/Lightning-AI/torchmetrics/pull/3474" target="_blank" rel="noopener">View PR &#8599;</a></div>
         </div>
       </li>
-      <li class="os reveal" data-pr="arvids-unavailable/openGym#23" data-s="open">
+      <li class="os reveal" data-pr="langchain-ai/langchain#38817" data-s="closed">
         <div class="os-rail">
-          <span class="os-repo">openGym</span>
-          <span class="os-num">#23</span>
-          <span class="os-chip open">In review</span>
-          <span class="os-date">24 Aug 2026</span>
+          <span class="os-repo">langchain</span>
+          <span class="os-num">#38817</span>
+          <span class="os-chip closed">Policy-closed</span>
+          <span class="os-date">12 Jul 2026</span>
         </div>
         <div class="os-body">
-          <h3>Live pose overlay for form checking</h3>
-          <p>A Form check button opens the front camera and overlays a live pose skeleton using on-device MoveNet via tfjs &mdash; no video frame leaves the browser. Scoped as the MVP the issue asked for.</p>
-          <div class="os-meta"><span>+784 &minus;40 &middot; 8 files</span><a class="link" href="https://github.com/arvids-unavailable/openGym/pull/23" target="_blank" rel="noopener">View PR &#8599;</a></div>
-        </div>
-      </li>
-      <li class="os reveal" data-pr="arvids-unavailable/openGym#24" data-s="open">
-        <div class="os-rail">
-          <span class="os-repo">openGym</span>
-          <span class="os-num">#24</span>
-          <span class="os-chip open">In review</span>
-          <span class="os-date">24 Aug 2026</span>
-        </div>
-        <div class="os-body">
-          <h3>Stopped tracking <code>data/</code>, which held a live session secret</h3>
-          <p>The directory was committed with a real session secret, a user database with passkey credentials, and VAPID keys. The server only generates a fresh secret when the file is absent, so every deployment built from the repo shared one attacker-readable signing key.</p>
-          <div class="os-meta"><span class="os-klass">committed secret</span><span>+1 &minus;25 &middot; 4 files</span><a class="link" href="https://github.com/arvids-unavailable/openGym/pull/24" target="_blank" rel="noopener">View PR &#8599;</a></div>
-        </div>
-      </li>
-      <li class="os reveal" data-pr="arvids-unavailable/openGym#25" data-s="open">
-        <div class="os-rail">
-          <span class="os-repo">openGym</span>
-          <span class="os-num">#25</span>
-          <span class="os-chip open">In review</span>
-          <span class="os-date">24 Aug 2026</span>
-        </div>
-        <div class="os-body">
-          <h3>Fixed the web service&rsquo;s stale Dockerfile path</h3>
-          <p><code>docker-compose.yml</code> pointed at a path that does not exist, so <code>docker compose up --build</code> failed immediately for anyone building from source.</p>
-          <div class="os-meta"><span>+1 &minus;1 &middot; 1 file</span><a class="link" href="https://github.com/arvids-unavailable/openGym/pull/25" target="_blank" rel="noopener">View PR &#8599;</a></div>
+          <h3>Pydantic schema support in HuggingFace <code>with_structured_output</code></h3>
+          <p>The method raised <code>NotImplementedError</code> for Pydantic schemas under its own default method, contradicting its docstring. Auto-closed by the repository bot, which requires external PRs to link a pre-approved issue &mdash; never reviewed on merit.</p>
+          <div class="os-meta"><span class="os-klass">contradicts docstring</span><span>+36 &minus;7 &middot; 2 files</span><a class="link" href="https://github.com/langchain-ai/langchain/pull/38817" target="_blank" rel="noopener">View PR &#8599;</a></div>
         </div>
       </li>
   </ol>
