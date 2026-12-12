@@ -145,11 +145,11 @@
         <span class="work-meta">Side build &middot; 2026</span>
       </div>
       <h3>SentinelAI: a security log copilot that explains its own alerts</h3>
-      <p>Logs stream through Redis into an Isolation Forest detector. A LangGraph agent then triages each alert, grounds it in MITRE ATT&amp;CK and OWASP via RAG over pgvector, and acts through an MCP tool server with least-privilege tools and a prompt-injection guard. An eval harness gates CI: detector IP recall 0.98, RAG hit@3 1.00, block precision 1.00. Traced in Langfuse, monitored in Prometheus and Grafana, deployable to Kubernetes or AWS ECS through Terraform.</p>
+      <p>A cheap Isolation Forest screens every log line, and a LangGraph agent investigates only what it flags, so LLM cost scales with attackers, not traffic. The agent checks the IP&rsquo;s history, grounds its verdict in MITRE ATT&amp;CK and OWASP via RAG over pgvector, and explains it in plain English. It only holds read-only MCP tools; blocking is a policy decision in code, so a prompt injection in a log line can&rsquo;t make it act. An eval harness gates CI and exposed that slow brute-force attacks were caught only 22% of the time; a redesign took that to 100%. Agent results over 3 runs per alert: attack type 1.00, false-positive filtering 0.98, injection resistance 0.92, zero flipped verdicts, p50 4.3s. Deployed live on AWS (ECS Fargate, RDS, Terraform, GitHub OIDC) and Kubernetes.</p>
       <div class="work-foot">
         <div class="work-who"><b>Personal project</b><span>Solo build</span></div>
-        <div class="tagrow small"><span>LangGraph</span><span>MCP</span><span>RAG &middot; pgvector</span><span>Evals</span><span>Terraform</span></div>
-        <span class="work-meta">Private repo &middot; demo on request</span>
+        <div class="tagrow small"><span>LangGraph</span><span>MCP</span><span>RAG &middot; pgvector</span><span>LLM evals</span><span>AWS &middot; Terraform</span></div>
+        <a class="link" href="https://github.com/mohansree14/sentinel-ai" target="_blank" rel="noopener">View repo &#8599;</a>
       </div>
     </article>
 
